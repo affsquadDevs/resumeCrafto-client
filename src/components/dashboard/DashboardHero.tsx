@@ -1,43 +1,14 @@
-import React, { memo } from 'react';
 import { Link } from "@/i18n/navigation";
-import { usePathname, useRouter } from "@/i18n/navigation";
-import { Plus, Sparkles, Settings2, Share2, Download, CircleUser } from 'lucide-react';
-import { useSession } from 'next-auth/react';
-import { useUserStore } from '@/store/useUserStore';
+import { Sparkles, Settings2, Share2, Download, CircleUser, type LucideIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-const ToolbarButton = memo(({ icon: Icon }: { icon: any }) => (
-    <div className="w-6 h-6 rounded flex items-center justify-center hover:bg-white/10 transition-colors cursor-pointer">
+const ToolbarIcon = ({ icon: Icon }: { icon: LucideIcon }) => (
+    <div className="w-6 h-6 rounded flex items-center justify-center">
         <Icon size={14} />
     </div>
-));
-
-const CanvasBlock = memo(
-    ({ height, width = 'full', className }: { height: string; width?: string; className?: string }) => {
-        // Tailwind won't pick up dynamic class strings like `w-${width}`
-        // So we map common values or use inline styles for numbers
-        const isFraction = width.includes('/');
-        const hValue = isNaN(Number(height)) ? height : `${parseInt(height) * 4}px`;
-        const wValue = isFraction ? (width === 'full' ? '100%' : `${(eval(width) * 100)}%`) : (width === 'full' ? '100%' : `${parseInt(width) * 4}px`);
-
-        return (
-            <div
-                className={`rounded ${className || ''}`}
-                style={{
-                    height: isNaN(Number(height)) ? undefined : hValue,
-                    width: isFraction ? wValue : (width === 'full' ? '100%' : (isNaN(Number(width)) ? undefined : wValue))
-                }}
-            />
-        );
-    }
 );
 
-// Simpler CanvasBlock for common classes to avoid style overhead if possible
-const CanvasPulse = memo(({ className, style }: { className?: string, style?: React.CSSProperties }) => (
-    <div className={`rounded ${className}`} style={style} />
-));
-
-const Toolbar = memo(() => (
+const Toolbar = () => (
     <div className="h-10 border-b w-full mb-8 border-white/10 flex items-center px-4 gap-2 bg-white/5">
         <div className="flex gap-1.5 flex-shrink-0">
             <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
@@ -45,15 +16,15 @@ const Toolbar = memo(() => (
             <div className="w-2.5 h-2.5 rounded-full bg-green-400" />
         </div>
         <div className="ml-auto flex gap-1 text-white/30 items-center">
-            <ToolbarButton icon={CircleUser} />
-            <ToolbarButton icon={Settings2} />
-            <ToolbarButton icon={Share2} />
-            <ToolbarButton icon={Download} />
+            <ToolbarIcon icon={CircleUser} />
+            <ToolbarIcon icon={Settings2} />
+            <ToolbarIcon icon={Share2} />
+            <ToolbarIcon icon={Download} />
         </div>
     </div>
-));
+);
 
-const ExportBadge = memo(() => {
+const ExportBadge = () => {
     const t = useTranslations("DashboardHero");
     return (
         <div className="absolute -bottom-4 -left-4 bg-gray-900/90 border border-white/10 p-3 rounded-xl shadow-lg flex items-center gap-3 animate-bounce z-20">
@@ -66,10 +37,10 @@ const ExportBadge = memo(() => {
             </div>
         </div>
     );
-});
+};
 
-const RightPanel = memo(() => (
-    <div className="hidden lg:block relative [perspective:900px] group/card pl-10">
+const RightPanel = () => (
+    <div aria-hidden="true" className="hidden lg:block relative [perspective:900px] group/card pl-10">
         <div className="relative w-full aspect-[4/3] [transform:rotateY(-10deg)_rotateX(4deg)] group-hover/card:[transform:rotateY(-6deg)_rotateX(2deg)] transition-all duration-500 will-change-transform">
 
             {/* Blob lighter */}
@@ -120,14 +91,10 @@ const RightPanel = memo(() => (
             <ExportBadge />
         </div>
     </div>
-));
+);
 
 export const DashboardHero = () => {
     const t = useTranslations("DashboardHero");
-    const { data: session } = useSession();
-    const { setAuthModal } = useUserStore();
-    const pathname = usePathname();
-    const router = useRouter();
 
     return (
         <section className="px-0 py-4 md:px-6 md:py-6 lg:px-10 lg:py-8">

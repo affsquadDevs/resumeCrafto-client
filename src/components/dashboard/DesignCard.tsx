@@ -27,9 +27,8 @@ export const DesignCard = ({
             <div
                 className={`aspect-[3/4] rounded-3xl overflow-hidden bg-white border border-gray-100 mb-4 group-hover:shadow-[0_20px_50px_rgba(121,57,229,0.12)] transition-all duration-500 group-hover:-translate-y-3 relative ${isCreateNew ? 'bg-slate-50 border-dashed border-2 border-gray-200' : ''
                     }`}
-                onClick={onClick}
             >
-                <div className="w-full h-full relative">
+                <div className="w-full h-full relative" aria-hidden={onClick ? true : undefined}>
                     {isCreateNew ? (
                         <div className="w-full h-full flex items-center justify-center p-12">
                             <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 group-hover:scale-110 transition-transform duration-500">
@@ -51,13 +50,21 @@ export const DesignCard = ({
                     )}
 
                     {!isCreateNew && (
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-6 flex items-end">
-                            <div className="w-full p-4 bg-white/90 backdrop-blur-md rounded-2xl text-center font-bold text-sm text-purple-600 shadow-xl transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity p-6 flex items-end">
+                            <div className="w-full p-4 bg-white/90 backdrop-blur-md rounded-2xl text-center font-bold text-sm text-purple-600 shadow-xl transform translate-y-4 group-hover:translate-y-0 group-focus-within:translate-y-0 transition-transform duration-500">
                                 {t('useTemplate')}
                             </div>
                         </div>
                     )}
                 </div>
+                {onClick && (
+                    <button
+                        type="button"
+                        aria-label={isCreateNew ? title : `${t('useTemplate')} ${title}`}
+                        className="absolute inset-0 w-full cursor-pointer rounded-3xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-purple-600"
+                        onClick={onClick}
+                    />
+                )}
             </div>
 
             <div className="w-full">

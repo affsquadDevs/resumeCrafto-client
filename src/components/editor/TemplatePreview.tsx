@@ -49,7 +49,7 @@ export const TemplatePreview: React.FC<TemplatePreviewProps> = ({ elements, clas
                     pointerEvents: 'none',
                 }}
             >
-                {elements
+                {[...elements]
                     .sort((a, b) => (a.styles?.zIndex || 0) - (b.styles?.zIndex || 0))
                     .map((el, i) => (
                         <div

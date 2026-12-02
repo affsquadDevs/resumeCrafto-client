@@ -80,10 +80,6 @@
     "disclaimer": "Für allgemeine Fragen, technischen Support oder kontobezogene Anliegen kontaktieren Sie uns bitte über die oben genannte E-Mail-Adresse. Indem Sie uns kontaktieren, erklären Sie sich damit einverstanden, dass Ihre Angaben ausschließlich zur Beantwortung Ihrer Anfrage verwendet werden, in Übereinstimmung mit unserer <privacyLink>Datenschutzerklärung</privacyLink>."
   },
   "CoverLetterBuilderPage": {
-    "heroBadge": "Kostenloser Anschreiben-Generator",
-    "heroTitle": "Kostenloser Anschreiben-Generator",
-    "heroDescription": "Kombinieren Sie den richtigen Lebenslauf mit einem Anschreiben, das tatsächlich gelesen wird. Unser kostenloser Anschreiben-Generator führt Sie durch eine bewährte Struktur, hilft Ihnen, jeden Absatz auf die Stellenbeschreibung abzustimmen, und sorgt für eine saubere Formatierung, damit es problemlos durch Bewerbermanagementsysteme gelangt. Verfassen Sie ein überzeugendes, professionelles Anschreiben in Minuten statt in Stunden.",
-    "heroCta": "Jetzt erstellen",
     "whyTitle": "Warum Ihr Anschreiben wichtig ist",
     "whyParagraph1": "Ihr Lebenslauf zeigt, was Sie getan haben; Ihr Anschreiben erklärt, warum das für diese konkrete Stelle relevant ist. Es ist der eine Ort, an dem Sie in Ihren eigenen Worten die Verbindung zwischen Ihrer Erfahrung und den Problemen herstellen können, die ein Unternehmen lösen möchte. Ein starkes Anschreiben verwandelt eine Liste von Stichpunkten in eine Geschichte, die sich ein Personalverantwortlicher vorstellen kann.",
     "whyParagraph2": "Viele Bewerber verzichten auf das Anschreiben oder verwenden eine allgemeine Vorlage – das bedeutet, dass ein durchdachtes, maßgeschneidertes Anschreiben sofort heraussticht. Wenn zwei Bewerber ähnliche Lebensläufe haben, hat derjenige, der die Rolle klar versteht und seine Eignung überzeugend darlegt, deutlich bessere Chancen auf ein Vorstellungsgespräch.",
@@ -118,12 +114,7 @@
     "tipMatchText": "Verwenden Sie in beiden Dokumenten denselben Namen, dieselben Kontaktdaten und denselben visuellen Stil. Durchstöbern Sie unsere <link>Lebenslauf-Vorlagen</link>, um Ihre Bewerbung einheitlich und gepflegt zu halten.",
     "tipShortLabel": "Halten Sie es kurz und lesen Sie es zweimal Korrektur.",
     "tipShortText": "Bleiben Sie auf einer Seite, streichen Sie Füllwörter und lesen Sie Ihr Anschreiben laut vor, um holprige Formulierungen zu erkennen. Ein einziger Tippfehler kann eine ansonsten hervorragende Bewerbung zunichtemachen – prüfen Sie daher sorgfältig, bevor Sie absenden.",
-    "tipExamplesLabel": "Lernen Sie aus echten Beispielen.",
-    "tipExamplesText": "Unser <link>Karriere-Blog</link> analysiert Musteranschreiben, ATS-Strategien und Lebenslauf-Tipps, die Sie sofort anwenden können.",
-    "tipsCta": "Anschreiben erstellen",
     "faqTitle": "Häufig gestellte Fragen",
-    "faq1Question": "Ist der Anschreiben-Generator wirklich kostenlos?",
-    "faq1Answer": "Ja. Sie können Ihr Anschreiben kostenlos strukturieren, verfassen und verfeinern. Starten Sie im Lebenslauf-Generator, folgen Sie den geführten Abschnitten und exportieren Sie Ihr Dokument, sobald es versandbereit ist.",
     "faq2Question": "Wie lang sollte ein Anschreiben sein?",
     "faq2Answer": "Beschränken Sie es auf eine einzige Seite, in der Regel drei bis vier kurze Absätze und rund 250 bis 400 Wörter. Personalverantwortliche überfliegen die Texte, daher übertrifft ein fokussiertes Anschreiben, das zwei oder drei relevante Erfolge hervorhebt, ein langes, allgemeines.",
     "faq3Question": "Brauche ich für jede Stelle ein anderes Anschreiben?",
@@ -131,10 +122,7 @@
     "faq4Question": "Wird mein Anschreiben ein ATS bestehen?",
     "faq4Answer": "Ja, wenn Sie die Formatierung sauber halten. Verwenden Sie Standardüberschriften, vermeiden Sie Tabellen, Bilder und Textfelder, speichern Sie als PDF, sofern nicht anders verlangt, und übernehmen Sie einige exakte Formulierungen aus der Stellenanzeige, damit das System Sie als passenden Treffer erkennt.",
     "faq5Question": "Was soll ich tun, wenn ich keine einschlägige Erfahrung habe?",
-    "faq5Answer": "Stellen Sie übertragbare Fähigkeiten und messbare Ergebnisse aus Studium, Praktika, ehrenamtlicher Arbeit oder Nebenprojekten in den Vordergrund. Zeigen Sie, wie diese Erfahrungen zu den Aufgaben der Ausschreibung passen, und bringen Sie klar Ihre Begeisterung zum Ausdruck, die Rolle zu erlernen.",
-    "ctaTitle": "Bereit, ein Anschreiben zu verfassen, das zu Vorstellungsgesprächen führt?",
-    "ctaDescription": "Erstellen Sie mit ResumeCraftor in Minuten ein maßgeschneidertes, ATS-freundliches Anschreiben und einen passenden Lebenslauf.",
-    "ctaButton": "Jetzt mit dem Erstellen beginnen"
+    "faq5Answer": "Stellen Sie übertragbare Fähigkeiten und messbare Ergebnisse aus Studium, Praktika, ehrenamtlicher Arbeit oder Nebenprojekten in den Vordergrund. Zeigen Sie, wie diese Erfahrungen zu den Aufgaben der Ausschreibung passen, und bringen Sie klar Ihre Begeisterung zum Ausdruck, die Rolle zu erlernen."
   },
   "CraftorNavbar": {
     "linkHome": "Startseite",
@@ -453,8 +441,8 @@
     "templatesDescription": "Entdecken Sie kostenlose, professionell gestaltete, ATS-freundliche Lebenslauf-Vorlagen für jede Rolle und Erfahrungsstufe. In Minuten anpassen — ohne Anmeldung.",
     "resumeExamplesTitle": "Lebenslauf-Beispiele nach Beruf — Gratis",
     "resumeExamplesDescription": "Entdecken Sie kostenlose, ATS-freundliche Lebenslauf-Beispiele nach Job und Rolle, mit Tipps, Keywords und Vorlagen für Entwickler, Designer, Buchhalter und mehr.",
-    "coverLetterTitle": "Kostenloser Anschreiben-Editor — Erfolg",
-    "coverLetterDescription": "Schreiben Sie in Minuten ein überzeugendes Anschreiben mit unserem kostenlosen Generator. Bewährte Struktur, individuell anpassbar und ATS-freundlich, damit Recruiter Sie wahrnehmen."
+    "coverLetterTitle": "Ein Anschreiben schreiben",
+    "coverLetterDescription": "Erfahren Sie in vier Schritten, wie Sie ein Anschreiben verfassen. Lesen Sie, was hineingehört und wie Sie es an die Stelle anpassen und formatieren."
   },
   "MobileDrawer": {
     "titleDesign": "Design & Vorlagen",

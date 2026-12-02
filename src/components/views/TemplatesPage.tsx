@@ -2,27 +2,25 @@
 
 import React, { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Search, Filter, Layout, Sparkles, ArrowRight } from 'lucide-react';
+import { Layout, Sparkles } from 'lucide-react';
 import { CraftorNavbar } from '@/components/dashboard/CraftorNavbar';
 import { DesignCard } from '@/components/dashboard/DesignCard';
 import { DashboardFooter } from '@/components/dashboard/DashboardFooter';
 import { TEMPLATES } from '@/utils/templates';
 import { useEditorStore } from '@/store/useEditorStore';
 import { useRouter } from "@/i18n/navigation";
-import LiquidGlass from '@/components/ui/liquid-glass/LiquidGlass';
 import { useSession } from 'next-auth/react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Trash2, EyeOff, Eye, Loader2, Globe, User, Check, AlertCircle, AlertTriangle, X } from 'lucide-react';
+import { Trash2, EyeOff, Loader2, Globe, Check, AlertCircle, AlertTriangle, X } from 'lucide-react';
 
-export default function TemplatesPage() {
+export default function TemplatesPage({ heading }: { heading: string }) {
     const t = useTranslations("TemplatesPage");
     const router = useRouter();
     const { data: session } = useSession();
     const loadTemplate = useEditorStore((state) => state.loadTemplate);
-    const [searchQuery, setSearchQuery] = useState('');
     const [activeCategory, setActiveCategory] = useState<string>('Standard');
     const [dbTemplates, setDbTemplates] = useState<any[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const [isLoadingSharedTemplates, setIsLoadingSharedTemplates] = useState(true);
     const [templateToDelete, setTemplateToDelete] = useState<string | null>(null);
 
     const [message, setMessage] = useState<{ type: 'success' | 'error', text: string } | null>(null);
@@ -41,7 +39,7 @@ export default function TemplatesPage() {
         } catch (error) {
             console.error('Fetch templates error:', error);
         } finally {
-            setIsLoading(false);
+            setIsLoadingSharedTemplates(false);
         }
     };
 
@@ -105,31 +103,16 @@ export default function TemplatesPage() {
         'Shared Examples': t('categorySharedExamples'),
     };
 
-    // Combine static and DB templates
-    // Combine and shuffle templates
-    const shuffledTemplates = React.useMemo(() => {
-        const all = [
-            ...TEMPLATES.map(t => ({ ...t, isStatic: true, type: 'Standard' })),
-            ...dbTemplates.map(t => ({ ...t, isStatic: false, type: 'Shared Example' }))
-        ];
-        return [...all].sort(() => Math.random() - 0.5);
-    }, [dbTemplates]);
-
-    const filteredTemplates = shuffledTemplates.filter(template => {
-        const matchesSearch = template.name.toLowerCase().includes(searchQuery.toLowerCase());
-
-        const isProfessional = template.isStatic
-            ? (template.id.includes('corporate') || template.id.includes('structured'))
-            : true;
-
-        const matchesCategory = activeCategory === 'All' ||
-            (activeCategory === 'My Templates' && template.userId === (session?.user as any)?.id) ||
-            (activeCategory === 'Standard' && template.type === 'Standard') ||
-            (activeCategory === 'Premium' && template.isStatic && template.type !== 'Standard') ||
-            (activeCategory === 'Shared Examples' && !template.isStatic);
-
-        return matchesSearch && matchesCategory;
-    });
+    const templates = [
+        ...TEMPLATES.map(template => ({ ...template, isStatic: true, type: 'Standard' })),
+        ...dbTemplates.map(template => ({ ...template, isStatic: false, type: 'Shared Example' })),
+    ];
+    const filteredTemplates = templates.filter(template => (
+        activeCategory === 'All' ||
+        (activeCategory === 'My Templates' && !template.isStatic && template.userId === (session?.user as any)?.id) ||
+        (activeCategory === 'Standard' && template.type === 'Standard') ||
+        (activeCategory === 'Shared Examples' && !template.isStatic)
+    ));
 
     return (
         <div className="min-h-screen bg-white text-gray-900 selection:bg-purple-100 selection:text-purple-700">
@@ -148,14 +131,9 @@ export default function TemplatesPage() {
                                     <Sparkles size={14} className="text-yellow-400" />
                                     {t('heroBadge')}
                                 </div>
-                                <h2 className="text-4xl md:text-5xl lg:text-7xl font-black mb-8 leading-[1.1] tracking-tight">
-                                    {t.rich('heroTitle', {
-                                        br: () => <br className="sm:hidden" />,
-                                        highlight: (chunks) => (
-                                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-300">{chunks}</span>
-                                        ),
-                                    })}
-                                </h2>
+                                <h1 className="text-4xl md:text-5xl lg:text-7xl font-black mb-8 leading-[1.1] tracking-tight">
+                                    {heading}
+                                </h1>
                                 <p className="text-base md:text-xl text-gray-400 leading-relaxed font-medium mb-10 max-w-2xl mx-auto md:ml-0">
                                     {t('heroDescription')}
                                 </p>
@@ -172,6 +150,7 @@ export default function TemplatesPage() {
                                 <button
                                     key={cat}
                                     onClick={() => setActiveCategory(cat)}
+                                    aria-pressed={activeCategory === cat}
                                     className={`px-6 py-3 rounded-xl font-bold transition-all whitespace-nowrap ${activeCategory === cat
                                         ? 'bg-purple-600 text-white shadow-lg shadow-purple-200'
                                         : 'bg-gray-50 text-gray-500 hover:bg-gray-100 hover:text-gray-900'
@@ -182,12 +161,7 @@ export default function TemplatesPage() {
                             ))}
                         </div>
 
-                        {isLoading ? (
-                            <div className="py-32 flex flex-col items-center justify-center gap-4 text-gray-400">
-                                <Loader2 size={40} className="animate-spin" />
-                                <p className="font-bold uppercase tracking-widest text-xs">{t('loading')}</p>
-                            </div>
-                        ) : filteredTemplates.length > 0 ? (
+                        {filteredTemplates.length > 0 ? (
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 md:gap-12 pt-8">
                                 {filteredTemplates.map((template) => (
                                     <div key={template.id} className="group relative">
@@ -227,6 +201,11 @@ export default function TemplatesPage() {
                                         )}
                                     </div>
                                 ))}
+                            </div>
+                        ) : isLoadingSharedTemplates ? (
+                            <div role="status" className="py-32 flex flex-col items-center justify-center gap-4 text-gray-400">
+                                <Loader2 size={40} className="animate-spin" />
+                                <p className="font-bold uppercase tracking-widest text-xs">{t('loading')}</p>
                             </div>
                         ) : (
                             <div className="py-32 text-center">

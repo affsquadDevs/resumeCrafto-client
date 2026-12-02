@@ -80,10 +80,6 @@
     "disclaimer": "Pour toute question générale, assistance technique ou demande liée à votre compte, veuillez nous contacter à l'adresse e-mail ci-dessus. En nous contactant, vous acceptez que vos informations soient utilisées uniquement pour répondre à votre demande, conformément à notre <privacyLink>politique de confidentialité</privacyLink>."
   },
   "CoverLetterBuilderPage": {
-    "heroBadge": "Générateur de lettres de motivation gratuit",
-    "heroTitle": "Générateur de lettres de motivation gratuit",
-    "heroDescription": "Associez le bon CV à une lettre de motivation qui sera réellement lue. Notre générateur de lettres de motivation gratuit vous guide à travers une structure éprouvée, vous aide à adapter chaque paragraphe à l'offre d'emploi et conserve une mise en forme claire afin qu'elle franchisse sans encombre les systèmes de suivi des candidatures. Rédigez une lettre professionnelle et convaincante en quelques minutes, pas en quelques heures.",
-    "heroCta": "Commencer",
     "whyTitle": "Pourquoi votre lettre de motivation compte",
     "whyParagraph1": "Votre CV énumère ce que vous avez accompli ; votre lettre de motivation explique pourquoi cela compte pour ce poste précis. C'est le seul endroit où vous pouvez relier votre expérience aux problèmes qu'une entreprise cherche à résoudre, avec vos propres mots. Une lettre solide transforme une liste de points en une histoire qu'un recruteur peut se représenter.",
     "whyParagraph2": "De nombreux candidats négligent la lettre de motivation ou collent un modèle générique, ce qui fait qu'une lettre réfléchie et personnalisée se démarque immédiatement. Lorsque deux candidats ont des CV similaires, celui qui comprend clairement le poste et exprime sa pertinence a bien plus de chances de décrocher l'entretien.",
@@ -118,12 +114,7 @@
     "tipMatchText": "Utilisez le même nom, les mêmes coordonnées et le même style visuel sur les deux documents. Parcourez nos <link>modèles de CV</link> pour garder une candidature cohérente et soignée.",
     "tipShortLabel": "Faites court et relisez-la deux fois.",
     "tipShortText": "Tenez sur une page, supprimez le superflu et lisez votre lettre à voix haute pour repérer les tournures maladroites. Une seule faute de frappe peut ruiner une candidature pourtant excellente, alors relisez attentivement avant d'envoyer.",
-    "tipExamplesLabel": "Inspirez-vous d'exemples réels.",
-    "tipExamplesText": "Notre <link>blog carrière</link> décortique des exemples de lettres, des stratégies ATS et des conseils de CV que vous pouvez appliquer immédiatement.",
-    "tipsCta": "Créez votre lettre de motivation",
     "faqTitle": "Questions fréquentes",
-    "faq1Question": "Le générateur de lettres de motivation est-il vraiment gratuit ?",
-    "faq1Answer": "Oui. Vous pouvez structurer, rédiger et peaufiner votre lettre de motivation gratuitement. Partez du générateur de CV, suivez les sections guidées et exportez votre document lorsqu'il est prêt à être envoyé.",
     "faq2Question": "Quelle doit être la longueur d'une lettre de motivation ?",
     "faq2Answer": "Tenez sur une seule page, généralement trois à quatre courts paragraphes et environ 250 à 400 mots. Les recruteurs survolent les lettres : une lettre ciblée qui met en avant deux ou trois réalisations pertinentes l'emporte sur une lettre longue et générique.",
     "faq3Question": "Ai-je besoin d'une lettre de motivation différente pour chaque emploi ?",
@@ -131,10 +122,7 @@
     "faq4Question": "Ma lettre de motivation passera-t-elle un ATS ?",
     "faq4Answer": "Oui, si vous gardez une mise en forme claire. Utilisez des titres standard, évitez les tableaux, les images et les zones de texte, enregistrez au format PDF sauf indication contraire, et reprenez quelques expressions exactes de l'offre afin que le système vous reconnaisse comme un profil pertinent.",
     "faq5Question": "Que faire si je n'ai aucune expérience directe ?",
-    "faq5Answer": "Mettez en avant vos compétences transférables et des résultats mesurables issus de vos études, stages, bénévolat ou projets personnels. Montrez comment ces expériences correspondent aux responsabilités de l'annonce et exprimez un enthousiasme clair à l'idée d'apprendre le métier.",
-    "ctaTitle": "Prêt à rédiger une lettre de motivation qui décroche des entretiens ?",
-    "ctaDescription": "Créez en quelques minutes une lettre de motivation et un CV assortis, personnalisés et compatibles ATS, avec ResumeCraftor.",
-    "ctaButton": "Commencer maintenant"
+    "faq5Answer": "Mettez en avant vos compétences transférables et des résultats mesurables issus de vos études, stages, bénévolat ou projets personnels. Montrez comment ces expériences correspondent aux responsabilités de l'annonce et exprimez un enthousiasme clair à l'idée d'apprendre le métier."
   },
   "CraftorNavbar": {
     "linkHome": "Accueil",
@@ -453,8 +441,8 @@
     "templatesDescription": "Parcourez des modèles de CV gratuits, au design professionnel et compatibles ATS pour chaque métier et niveau d'expérience. Personnalisez le vôtre en quelques minutes, sans inscription.",
     "resumeExamplesTitle": "Exemples de CV par métier — Gratuits",
     "resumeExamplesDescription": "Parcourez des exemples de CV gratuits et compatibles ATS par métier et poste, avec conseils, mots-clés et modèles pour développeurs, designers, comptables et bien plus.",
-    "coverLetterTitle": "Créateur de lettre de motivation gratuit",
-    "coverLetterDescription": "Rédigez une lettre de motivation percutante en quelques minutes avec notre outil gratuit. Suivez une structure éprouvée, adaptez-la à chaque offre et restez compatible ATS."
+    "coverLetterTitle": "Comment rédiger une lettre de motivation",
+    "coverLetterDescription": "Apprenez à rédiger une lettre de motivation en quatre étapes. Découvrez quoi inclure, comment l’adapter au poste et la mettre en forme."
   },
   "MobileDrawer": {
     "titleDesign": "Design et modèles",

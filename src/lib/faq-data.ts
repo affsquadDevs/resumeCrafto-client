@@ -1,39 +1,120 @@
-export interface FaqItem {
-    question: string;
-    answer: string;
-}
+import type { Locale } from "@/i18n/routing";
 
-export const faqs: FaqItem[] = [
-    {
-        question: "How do I create a resume on ResumeCraftor?",
-        answer: "Creating a resume on ResumeCraftor is simple: 1) Choose from our professional templates, 2) Use the drag-and-drop editor to add your experience, skills, and education, 3) Customize the design and layout to match your style, 4) Download your resume as a PDF. The entire process takes less than 10 minutes."
-    },
-    {
-        question: "Is ResumeCraftor free to use?",
-        answer: "Yes, ResumeCraftor offers a free plan that allows you to create professional resumes, save designs, and download PDFs. You get access to all core features including the drag-and-drop editor, professional templates, and ATS-optimized formatting."
-    },
-    {
-        question: "Are ResumeCraftor templates ATS-friendly?",
-        answer: "Yes. ResumeCraftor templates are designed with ATS compatibility in mind. We use clean formatting, standard fonts, and structured layouts that align with commonly used applicant tracking systems. However, ATS behavior may vary by employer, and compatibility cannot be guaranteed in all cases."
-    },
-    {
-        question: "Can I edit my resume after downloading it?",
-        answer: "Absolutely! All your resumes are automatically saved to your account. You can return to ResumeCraftor anytime, open your saved resume, make edits, and download an updated PDF. Your designs are stored securely in the cloud."
-    },
-    {
-        question: "What file format can I download my resume in?",
-        answer: "ResumeCraftor allows you to export and download your resume as a high-quality PDF file. PDF is the industry-standard format for job applications and ensures your formatting stays perfect across all devices and platforms."
-    },
-    {
-        question: "Do I need design skills to use ResumeCraftor?",
-        answer: "No design skills are required! ResumeCraftor's intuitive drag-and-drop editor makes it easy for anyone to create professional-looking resumes. Simply choose a template, fill in your information, and our smart editor handles the formatting and design for you."
-    },
-    {
-        question: "Can I create multiple resumes?",
-        answer: "Yes, you can create and save multiple resumes in your ResumeCraftor account. This is perfect for tailoring different resumes for different job applications or industries. All your designs are saved and accessible from your dashboard."
-    },
-    {
-        question: "How long does it take to build a resume?",
-        answer: "With ResumeCraftor's streamlined editor and professional templates, you can create a complete, polished resume in under 10 minutes. The intuitive interface and smart suggestions help you build quickly without sacrificing quality."
-    }
-];
+type Faq = readonly [question: string, answer: string];
+
+const faqsByLocale = {
+    en: [
+        ["How do I create a resume on ResumeCraftor?", "Choose a template, then use the drag-and-drop editor to add your experience, skills, and education. Customize the layout and sign in to download your resume as a PDF."],
+        ["Is ResumeCraftor free to use?", "Yes. You can use the templates and editor for free. Sign in to save and download your resume as a PDF."],
+        ["Are ResumeCraftor templates ATS-friendly?", "Many templates use clear headings and simple layouts. ResumeCraftor currently exports image-based PDFs, which some applicant tracking systems (ATS) may have trouble reading. Follow the employer’s instructions for which file format to submit."],
+        ["Can I edit my resume after downloading it?", "Yes. Keep the design open in the editor, make your changes, then download an updated PDF."],
+        ["What file format can I download my resume in?", "You can download your resume as a PDF. Each page is rendered as an image to preserve its visual layout."],
+        ["Do I need design skills to use ResumeCraftor?", "No. Pick a template and replace the sample content with your own information. The drag-and-drop editor lets you adjust the layout as needed."],
+        ["Can I create multiple resumes?", "Yes. Start with a template to make a new version for a different job and download each version as a separate PDF."],
+        ["How long does it take to build a resume?", "Starting from a template saves setup time. The total time depends on how much information you already have and how much you want to customize."],
+    ],
+    pl: [
+        ["Jak stworzyć CV w ResumeCraftor?", "Wybierz szablon i dodaj doświadczenie, umiejętności oraz wykształcenie w edytorze typu „przeciągnij i upuść”. Dostosuj układ i zaloguj się, aby pobrać CV w formacie PDF."],
+        ["Czy ResumeCraftor jest bezpłatny?", "Tak. Możesz bezpłatnie korzystać z szablonów i edytora. Zaloguj się, aby zapisać CV i pobrać je w formacie PDF."],
+        ["Czy szablony ResumeCraftor są przyjazne dla systemów ATS?", "Wiele szablonów ma czytelne nagłówki i prosty układ. ResumeCraftor eksportuje obecnie pliki PDF złożone z obrazów. Niektóre systemy rekrutacyjne (ATS) mogą mieć trudności z ich odczytaniem. Sprawdź, jakiego formatu pliku wymaga pracodawca."],
+        ["Czy mogę edytować CV po jego pobraniu?", "Tak. Pozostaw projekt otwarty w edytorze, wprowadź zmiany i pobierz zaktualizowany plik PDF."],
+        ["W jakim formacie mogę pobrać CV?", "CV można pobrać w formacie PDF. Każda strona jest zapisywana jako obraz, aby zachować jej układ graficzny."],
+        ["Czy do korzystania z ResumeCraftor potrzebuję umiejętności projektowania?", "Nie. Wybierz szablon i zastąp przykładową treść własnymi informacjami. Edytor typu „przeciągnij i upuść” pozwala dostosować układ do potrzeb."],
+        ["Czy mogę stworzyć kilka wersji CV?", "Tak. Wybierz szablon, aby przygotować nową wersję pod inne stanowisko, i pobierz każdą wersję jako osobny plik PDF."],
+        ["Ile trwa przygotowanie CV?", "Rozpoczęcie pracy od szablonu oszczędza czas. Całkowity czas zależy od tego, ile informacji masz już przygotowanych i jak bardzo chcesz dostosować projekt."],
+    ],
+    es: [
+        ["¿Cómo creo un currículum en ResumeCraftor?", "Elige una plantilla y usa el editor de arrastrar y soltar para añadir tu experiencia, habilidades y formación. Personaliza el diseño e inicia sesión para descargar el currículum en PDF."],
+        ["¿ResumeCraftor es gratuito?", "Sí. Puedes utilizar las plantillas y el editor gratis. Inicia sesión para guardar tu currículum y descargarlo en PDF."],
+        ["¿Las plantillas de ResumeCraftor son compatibles con los ATS?", "Muchas plantillas tienen encabezados claros y diseños sencillos. ResumeCraftor exporta actualmente PDF basados en imágenes, que algunos sistemas de seguimiento de candidatos (ATS) pueden tener dificultades para leer. Consulta qué formato de archivo solicita la empresa."],
+        ["¿Puedo editar mi currículum después de descargarlo?", "Sí. Mantén el diseño abierto en el editor, haz los cambios y descarga el PDF actualizado."],
+        ["¿En qué formato puedo descargar mi currículum?", "Puedes descargar el currículum en PDF. Cada página se convierte en una imagen para conservar el diseño."],
+        ["¿Necesito saber de diseño para usar ResumeCraftor?", "No. Elige una plantilla y sustituye el contenido de ejemplo por tus propios datos. El editor de arrastrar y soltar te permite ajustar el diseño como necesites."],
+        ["¿Puedo crear varios currículums?", "Sí. Parte de una plantilla para crear una versión para otro puesto y descarga cada versión como un PDF independiente."],
+        ["¿Cuánto se tarda en preparar un currículum?", "Empezar con una plantilla agiliza la preparación. El tiempo total depende de la información que ya tengas y de cuánto quieras personalizar el diseño."],
+    ],
+    pt: [
+        ["Como crio um currículo no ResumeCraftor?", "Escolha um modelo e use o editor de arrastar e largar para adicionar experiência, competências e formação. Personalize o esquema e inicie sessão para descarregar o currículo em PDF."],
+        ["O ResumeCraftor é gratuito?", "Sim. Pode utilizar os modelos e o editor gratuitamente. Inicie sessão para guardar e descarregar o currículo em PDF."],
+        ["Os modelos do ResumeCraftor são compatíveis com os ATS?", "Muitos modelos têm títulos claros e esquemas simples. O ResumeCraftor exporta atualmente PDF compostos por imagens, que alguns sistemas de seguimento de candidaturas (ATS) podem ter dificuldade em ler. Consulte o formato de ficheiro pedido pelo empregador."],
+        ["Posso editar o currículo depois de o descarregar?", "Sim. Mantenha o projeto aberto no editor, faça as alterações e descarregue um PDF atualizado."],
+        ["Em que formato posso descarregar o currículo?", "Pode descarregar o currículo em PDF. Cada página é convertida numa imagem para preservar o aspeto do documento."],
+        ["Preciso de conhecimentos de design para utilizar o ResumeCraftor?", "Não. Escolha um modelo e substitua o conteúdo de exemplo pelos seus dados. O editor de arrastar e largar permite ajustar o esquema conforme necessário."],
+        ["Posso criar vários currículos?", "Sim. Use um modelo para criar uma versão para outra vaga e descarregue cada versão como um PDF separado."],
+        ["Quanto tempo demora a preparar um currículo?", "Começar com um modelo poupa tempo. A duração depende da informação que já tem preparada e do nível de personalização que pretende."],
+    ],
+    fr: [
+        ["Comment créer un CV avec ResumeCraftor ?", "Choisissez un modèle, puis ajoutez vos expériences, vos compétences et votre formation dans l’éditeur par glisser-déposer. Personnalisez la mise en page et connectez-vous pour télécharger le CV en PDF."],
+        ["ResumeCraftor est-il gratuit ?", "Oui. Vous pouvez utiliser gratuitement les modèles et l’éditeur. Connectez-vous pour enregistrer et télécharger votre CV en PDF."],
+        ["Les modèles ResumeCraftor sont-ils compatibles avec les ATS ?", "De nombreux modèles utilisent des titres clairs et une mise en page simple. Les PDF exportés par ResumeCraftor sont actuellement composés d’images, que certains logiciels de gestion des candidatures (ATS) peuvent avoir du mal à lire. Consultez les consignes de l’employeur sur le format à envoyer."],
+        ["Puis-je modifier mon CV après l’avoir téléchargé ?", "Oui. Laissez votre document ouvert dans l’éditeur, apportez vos modifications et téléchargez le PDF mis à jour."],
+        ["Dans quel format puis-je télécharger mon CV ?", "Vous pouvez télécharger votre CV au format PDF. Chaque page est convertie en image pour conserver la mise en page."],
+        ["Faut-il des compétences en design pour utiliser ResumeCraftor ?", "Non. Choisissez un modèle et remplacez le contenu d’exemple par vos informations. L’éditeur par glisser-déposer vous permet d’ajuster la mise en page selon vos besoins."],
+        ["Puis-je créer plusieurs CV ?", "Oui. Partez d’un modèle pour créer une version adaptée à un autre poste et téléchargez chaque version dans un PDF distinct."],
+        ["Combien de temps faut-il pour créer un CV ?", "Commencer avec un modèle fait gagner du temps. La durée dépend des informations dont vous disposez et du degré de personnalisation souhaité."],
+    ],
+    it: [
+        ["Come posso creare un curriculum con ResumeCraftor?", "Scegli un modello e aggiungi esperienze, competenze e formazione nell’editor con funzione di trascinamento. Personalizza il layout e accedi per scaricare il curriculum in PDF."],
+        ["ResumeCraftor è gratuito?", "Sì. Puoi usare gratuitamente i modelli e l’editor. Accedi per salvare e scaricare il curriculum in PDF."],
+        ["I modelli di ResumeCraftor sono compatibili con gli ATS?", "Molti modelli hanno intestazioni chiare e layout semplici. ResumeCraftor esporta attualmente PDF composti da immagini, che alcuni sistemi di gestione delle candidature (ATS) potrebbero avere difficoltà a leggere. Controlla il formato richiesto dal datore di lavoro."],
+        ["Posso modificare il curriculum dopo averlo scaricato?", "Sì. Tieni il progetto aperto nell’editor, apporta le modifiche e scarica il PDF aggiornato."],
+        ["In quale formato posso scaricare il curriculum?", "Puoi scaricare il curriculum in PDF. Ogni pagina viene convertita in un’immagine per preservarne il layout."],
+        ["Servono competenze di design per usare ResumeCraftor?", "No. Scegli un modello e sostituisci i contenuti di esempio con le tue informazioni. L’editor con funzione di trascinamento ti permette di adattare il layout alle tue esigenze."],
+        ["Posso creare più curriculum?", "Sì. Parti da un modello per creare una versione per un’altra posizione e scarica ogni versione in un PDF separato."],
+        ["Quanto tempo serve per creare un curriculum?", "Partire da un modello fa risparmiare tempo. La durata dipende dalle informazioni che hai già raccolto e da quanto vuoi personalizzare il layout."],
+    ],
+    de: [
+        ["Wie erstelle ich mit ResumeCraftor einen Lebenslauf?", "Wählen Sie eine Vorlage und fügen Sie im Drag-and-drop-Editor Ihre Berufserfahrung, Kenntnisse und Ausbildung hinzu. Passen Sie das Layout an und melden Sie sich an, um den Lebenslauf als PDF herunterzuladen."],
+        ["Ist ResumeCraftor kostenlos?", "Ja. Sie können die Vorlagen und den Editor kostenlos nutzen. Melden Sie sich an, um Ihren Lebenslauf zu speichern und als PDF herunterzuladen."],
+        ["Sind die Vorlagen von ResumeCraftor für ATS geeignet?", "Viele Vorlagen haben klare Überschriften und ein einfaches Layout. ResumeCraftor exportiert derzeit bildbasierte PDF-Dateien, die manche Bewerbermanagementsysteme (ATS) nur schwer auslesen können. Prüfen Sie, welches Dateiformat der Arbeitgeber verlangt."],
+        ["Kann ich meinen Lebenslauf nach dem Download bearbeiten?", "Ja. Lassen Sie den Entwurf im Editor geöffnet, nehmen Sie Ihre Änderungen vor und laden Sie die aktualisierte PDF-Datei herunter."],
+        ["In welchem Dateiformat kann ich meinen Lebenslauf herunterladen?", "Sie können Ihren Lebenslauf als PDF herunterladen. Jede Seite wird als Bild ausgegeben, damit das Layout erhalten bleibt."],
+        ["Brauche ich Designkenntnisse, um ResumeCraftor zu nutzen?", "Nein. Wählen Sie eine Vorlage und ersetzen Sie die Beispielinhalte durch Ihre eigenen Angaben. Im Drag-and-drop-Editor können Sie das Layout nach Bedarf anpassen."],
+        ["Kann ich mehrere Lebensläufe erstellen?", "Ja. Beginnen Sie mit einer Vorlage, um eine Version für eine andere Stelle zu erstellen, und laden Sie jede Fassung als eigene PDF-Datei herunter."],
+        ["Wie lange dauert es, einen Lebenslauf zu erstellen?", "Mit einer Vorlage sparen Sie Zeit. Wie lange es insgesamt dauert, hängt davon ab, welche Informationen Sie schon vorbereitet haben und wie sehr Sie das Layout anpassen möchten."],
+    ],
+    uk: [
+        ["Як створити резюме в ResumeCraftor?", "Виберіть шаблон і додайте досвід, навички й освіту в редакторі з функцією перетягування. Налаштуйте макет і ввійдіть у свій обліковий запис, щоб завантажити резюме у форматі PDF."],
+        ["Чи можна користуватися ResumeCraftor безкоштовно?", "Так. Шаблони й редактор доступні безкоштовно. Увійдіть в обліковий запис, щоб зберегти резюме та завантажити його у форматі PDF."],
+        ["Чи сумісні шаблони ResumeCraftor із системами ATS?", "Багато шаблонів мають чіткі заголовки та простий макет. Зараз ResumeCraftor експортує PDF як зображення, які деяким системам відстеження кандидатів (ATS) може бути складно прочитати. Перевірте, який формат файлу вимагає роботодавець."],
+        ["Чи можна редагувати резюме після завантаження?", "Так. Залиште проєкт відкритим у редакторі, внесіть зміни й завантажте оновлений PDF."],
+        ["У якому форматі можна завантажити резюме?", "Резюме можна завантажити у форматі PDF. Кожна сторінка перетворюється на зображення, щоб зберегти її вигляд."],
+        ["Чи потрібні навички дизайну, щоб користуватися ResumeCraftor?", "Ні. Виберіть шаблон і замініть приклади власною інформацією. У редакторі з функцією перетягування можна змінювати макет за потреби."],
+        ["Чи можна створити кілька резюме?", "Так. Виберіть шаблон, щоб підготувати версію для іншої вакансії, і завантажте кожну версію окремим PDF-файлом."],
+        ["Скільки часу потрібно для створення резюме?", "Шаблон допомагає швидше розпочати роботу. Загальний час залежить від того, скільки інформації ви вже підготували й наскільки хочете змінити макет."],
+    ],
+    sv: [
+        ["Hur skapar jag ett CV med ResumeCraftor?", "Välj en mall och lägg till din erfarenhet, kompetens och utbildning i dra-och-släpp-redigeraren. Anpassa layouten och logga in för att ladda ned ditt CV som PDF."],
+        ["Är ResumeCraftor gratis?", "Ja. Du kan använda mallarna och redigeraren gratis. Logga in för att spara ditt CV och ladda ned det som PDF."],
+        ["Fungerar ResumeCraftors mallar med ATS?", "Många mallar har tydliga rubriker och enkel layout. ResumeCraftor exporterar för närvarande bildbaserade PDF-filer som vissa rekryteringssystem (ATS) kan ha svårt att läsa. Kontrollera vilket filformat arbetsgivaren efterfrågar."],
+        ["Kan jag redigera mitt CV efter att jag har laddat ned det?", "Ja. Låt dokumentet vara öppet i redigeraren, gör ändringarna och ladda ned en uppdaterad PDF."],
+        ["I vilket format kan jag ladda ned mitt CV?", "Du kan ladda ned ditt CV som PDF. Varje sida återges som en bild för att bevara layouten."],
+        ["Behöver jag kunna design för att använda ResumeCraftor?", "Nej. Välj en mall och ersätt exempeltexten med dina egna uppgifter. Du kan justera layouten efter behov med dra-och-släpp-redigeraren."],
+        ["Kan jag skapa flera CV:n?", "Ja. Utgå från en mall för att skapa en version för ett annat jobb och ladda ned varje version som en separat PDF-fil."],
+        ["Hur lång tid tar det att skapa ett CV?", "En mall gör det snabbare att komma igång. Tiden beror på hur mycket information du redan har och hur mycket du vill anpassa layouten."],
+    ],
+    cs: [
+        ["Jak vytvořím životopis v ResumeCraftoru?", "Vyberte šablonu a v editoru s funkcí přetažení přidejte své zkušenosti, dovednosti a vzdělání. Upravte rozvržení a přihlaste se, abyste si mohli stáhnout životopis jako PDF."],
+        ["Je ResumeCraftor zdarma?", "Ano. Šablony i editor můžete používat zdarma. Přihlaste se, abyste mohli životopis uložit a stáhnout jako PDF."],
+        ["Jsou šablony ResumeCraftoru vhodné pro systémy ATS?", "Mnoho šablon má přehledné nadpisy a jednoduché rozvržení. ResumeCraftor nyní exportuje PDF složené z obrázků, které mohou některé systémy pro sledování uchazečů (ATS) číst s obtížemi. Ověřte si, jaký formát souboru zaměstnavatel požaduje."],
+        ["Můžu životopis upravit po stažení?", "Ano. Nechte návrh otevřený v editoru, proveďte změny a stáhněte si aktualizované PDF."],
+        ["V jakém formátu si můžu životopis stáhnout?", "Životopis si můžete stáhnout jako PDF. Každá stránka se převede na obrázek, aby se zachovalo rozvržení."],
+        ["Potřebuji pro práci v ResumeCraftoru znalosti grafického designu?", "Ne. Vyberte šablonu a nahraďte ukázkový obsah vlastními údaji. V editoru s funkcí přetažení můžete rozvržení kdykoli upravit."],
+        ["Můžu vytvořit více životopisů?", "Ano. Pomocí šablony vytvořte novou verzi pro jinou pozici a každou verzi si stáhněte jako samostatný soubor PDF."],
+        ["Jak dlouho trvá vytvoření životopisu?", "Šablona vám pomůže začít rychleji. Celkový čas závisí na tom, kolik informací už máte připravených a nakolik chcete upravit rozvržení."],
+    ],
+    el: [
+        ["Πώς δημιουργώ βιογραφικό στο ResumeCraftor;", "Επιλέξτε ένα πρότυπο και προσθέστε εμπειρία, δεξιότητες και εκπαίδευση στο πρόγραμμα επεξεργασίας με μεταφορά και απόθεση. Προσαρμόστε τη διάταξη και συνδεθείτε για να κατεβάσετε το βιογραφικό σε PDF."],
+        ["Είναι δωρεάν το ResumeCraftor;", "Ναι. Μπορείτε να χρησιμοποιήσετε δωρεάν τα πρότυπα και το πρόγραμμα επεξεργασίας. Συνδεθείτε για να αποθηκεύσετε και να κατεβάσετε το βιογραφικό σας σε PDF."],
+        ["Είναι τα πρότυπα του ResumeCraftor συμβατά με τα ATS;", "Πολλά πρότυπα έχουν σαφείς επικεφαλίδες και απλή διάταξη. Το ResumeCraftor εξάγει προς το παρόν PDF που αποτελούνται από εικόνες, τις οποίες ορισμένα συστήματα παρακολούθησης υποψηφίων (ATS) μπορεί να δυσκολεύονται να διαβάσουν. Ελέγξτε ποια μορφή αρχείου ζητά ο εργοδότης."],
+        ["Μπορώ να επεξεργαστώ το βιογραφικό μου αφού το κατεβάσω;", "Ναι. Αφήστε το σχέδιο ανοιχτό στο πρόγραμμα επεξεργασίας, κάντε τις αλλαγές σας και κατεβάστε το ενημερωμένο PDF."],
+        ["Σε ποια μορφή μπορώ να κατεβάσω το βιογραφικό μου;", "Μπορείτε να κατεβάσετε το βιογραφικό σας σε PDF. Κάθε σελίδα μετατρέπεται σε εικόνα ώστε να διατηρείται η διάταξη."],
+        ["Χρειάζομαι γνώσεις σχεδιασμού για να χρησιμοποιήσω το ResumeCraftor;", "Όχι. Επιλέξτε ένα πρότυπο και αντικαταστήστε τα ενδεικτικά στοιχεία με τα δικά σας. Μπορείτε να προσαρμόσετε τη διάταξη με μεταφορά και απόθεση."],
+        ["Μπορώ να δημιουργήσω περισσότερα από ένα βιογραφικά;", "Ναι. Ξεκινήστε από ένα πρότυπο για να δημιουργήσετε μια έκδοση για άλλη θέση και κατεβάστε κάθε έκδοση σε ξεχωριστό αρχείο PDF."],
+        ["Πόσο χρόνο χρειάζεται η δημιουργία ενός βιογραφικού;", "Ένα πρότυπο σας βοηθά να ξεκινήσετε πιο γρήγορα. Ο συνολικός χρόνος εξαρτάται από τα στοιχεία που έχετε ήδη συγκεντρώσει και από τις αλλαγές που θέλετε να κάνετε στη διάταξη."],
+    ],
+} satisfies Record<Locale, Faq[]>;
+
+export function getFaqs(locale: string): Faq[] {
+    return Object.hasOwn(faqsByLocale, locale) ? faqsByLocale[locale as Locale] : faqsByLocale.en;
+}

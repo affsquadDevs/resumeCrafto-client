@@ -4,6 +4,7 @@ import { Zap, Shield, Palette, Cloud, Download, Users, Clock, Star } from 'lucid
 
 export const FeaturesGrid = () => {
     const t = useTranslations('FeaturesGrid');
+    const examples = useTranslations('ResumeExamplesPage');
 
     const features = [
         {
@@ -87,11 +88,13 @@ export const FeaturesGrid = () => {
                     ))}
                 </div>
 
-                <div className="mt-12 text-center text-base md:text-lg text-gray-600">
+                <div className="mt-12 flex flex-wrap justify-center gap-x-6 gap-y-3 text-center text-base md:text-lg">
                     <Link href="/templates" className="font-semibold text-purple-600 hover:text-purple-700 underline underline-offset-4">
                         {t('seeAllTemplates')}
                     </Link>
-                    <span className="mx-2 text-gray-300">·</span>
+                    <Link href="/resume-examples" className="font-semibold text-purple-600 hover:text-purple-700 underline underline-offset-4">
+                        {examples('heroTitle')}
+                    </Link>
                     <Link href="/blog" className="font-semibold text-purple-600 hover:text-purple-700 underline underline-offset-4">
                         {t('readGuides')}
                     </Link>

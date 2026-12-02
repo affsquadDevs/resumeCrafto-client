@@ -2,6 +2,7 @@ import { CraftorNavbar } from "@/components/dashboard/CraftorNavbar";
 import { DashboardFooter } from "@/components/dashboard/DashboardFooter";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import React from "react";
 import { Metadata } from "next";
@@ -9,7 +10,7 @@ import { getLocalizedAuthorByName } from "@/lib/authors";
 import { getLocalizedArticle, localizeArticleHtml } from "@/lib/content/articles";
 import { blogPosts, getLocalizedBlogPost } from "@/lib/blog-data";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { buildAlternates, ogLocale, localizedUrl } from "@/lib/seo";
+import { BASE_URL, buildBreadcrumbSchema, buildPageMetadata, localizedUrl } from "@/lib/seo";
 
 type BlogPost = {
     title: string;
@@ -1929,7 +1930,7 @@ export async function generateMetadata({
     params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
     const { locale, slug } = await params;
-    const post = postsContent[slug];
+    const post = Object.hasOwn(postsContent, slug) ? postsContent[slug] : undefined;
     const article = getLocalizedArticle(slug, locale);
     const enArticle = getLocalizedArticle(slug, "en");
     const meta = getLocalizedBlogPost(slug, locale);
@@ -1942,34 +1943,19 @@ export async function generateMetadata({
     const date = post?.date ?? meta?.date ?? "";
     const authorName = post?.author ?? meta?.author ?? "ResumeCraftor Editorial Team";
     const image = post?.image ?? meta?.image ?? "";
-
-    const baseUrl = "https://resumecraftor.com";
-
-    const ogImage = image.startsWith("http") ? image : `${baseUrl}${image}`;
+    const author = getLocalizedAuthorByName(authorName, locale);
+    const ogImage = image ? new URL(image, BASE_URL).href : undefined;
+    const metadata = buildPageMetadata(`/blog/${slug}`, locale, metaTitle, metaDescription, ogImage);
 
     return {
-        title: metaTitle,
-        description: metaDescription,
+        ...metadata,
         openGraph: {
-            title: metaTitle,
-            description: metaDescription,
-            url: localizedUrl(`/blog/${slug}`, locale),
+            ...metadata.openGraph,
             type: "article",
-            siteName: "ResumeCraftor",
-            locale: ogLocale(locale),
             publishedTime: `${date}T09:00:00+00:00`,
-            modifiedTime: `${date}T09:00:00+00:00`,
-            authors: [authorName],
+            authors: author ? [localizedUrl(`/author/${author.slug}`, locale)] : undefined,
             section: metaCategory,
-            images: [{ url: ogImage, alt: metaTitle }],
         },
-        twitter: {
-            card: "summary_large_image",
-            title: metaTitle,
-            description: metaDescription,
-            images: [ogImage],
-        },
-        alternates: buildAlternates(`/blog/${slug}`, locale),
     };
 }
 
@@ -1981,7 +1967,7 @@ export default async function BlogPostPage({
     const { locale, slug } = await params;
     setRequestLocale(locale);
     const t = await getTranslations();
-    const post = postsContent[slug];
+    const post = Object.hasOwn(postsContent, slug) ? postsContent[slug] : undefined;
     const article = getLocalizedArticle(slug, locale);
     const enArticle = getLocalizedArticle(slug, "en");
     const meta = getLocalizedBlogPost(slug, locale);
@@ -2016,68 +2002,25 @@ export default async function BlogPostPage({
         }))
     } : null;
 
-    const baseUrl = "https://resumecraftor.com";
-    const postUrl = `${baseUrl}/blog/${slug}`;
-    const absImage = image.startsWith("http") ? image : `${baseUrl}${image}`;
+    const postPath = `/blog/${slug}`;
+    const postUrl = localizedUrl(postPath, locale);
+    const absImage = new URL(image, BASE_URL).href;
     const author = getLocalizedAuthorByName(authorName, locale);
-    const authorUrl = author ? `${baseUrl}/author/${author.slug}` : `${baseUrl}/`;
+    const authorUrl = author ? localizedUrl(`/author/${author.slug}`, locale) : `${BASE_URL}/`;
 
-    // Standardized Breadcrumb Schema with Hierarchy support
-    const getBreadcrumbs = () => {
-        const items = [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": `${baseUrl}/`
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Blog",
-                "item": `${baseUrl}/blog`
-            }
-        ];
-
-        // Hierarchy mapping
-        const parents: Record<string, { name: string, slug: string }> = {
-            "what-is-an-ats-resume": { name: "ATS Optimization Explained", slug: "ats-optimization-getting-past-the-robots" },
-            "ats-resume-formatting-tips": { name: "ATS Optimization Explained", slug: "ats-optimization-getting-past-the-robots" },
-            "resume-keywords-for-ats": { name: "ATS Optimization Explained", slug: "ats-optimization-getting-past-the-robots" },
-            "how-to-make-your-resume-reflect-leadership": { name: "Building Your Personal Brand Through Your Resume", slug: "building-your-personal-brand-through-your-resume" }
-        };
-
-        const parent = parents[slug];
-        if (parent) {
-            items.push({
-                "@type": "ListItem",
-                "position": 3,
-                "name": parent.name,
-                "item": `${baseUrl}/blog/${parent.slug}`
-            });
-            items.push({
-                "@type": "ListItem",
-                "position": 4,
-                "name": title,
-                "item": postUrl
-            });
-        } else {
-            items.push({
-                "@type": "ListItem",
-                "position": 3,
-                "name": title,
-                "item": postUrl
-            });
-        }
-
-        return {
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": items
-        };
+    const parentSlugs: Record<string, string> = {
+        "what-is-an-ats-resume": "ats-optimization-getting-past-the-robots",
+        "ats-resume-formatting-tips": "ats-optimization-getting-past-the-robots",
+        "resume-keywords-for-ats": "ats-optimization-getting-past-the-robots",
+        "how-to-make-your-resume-reflect-leadership": "building-your-personal-brand-through-your-resume",
     };
-
-    const breadcrumbSchema = getBreadcrumbs();
+    const parent = getLocalizedBlogPost(parentSlugs[slug], locale);
+    const breadcrumbSchema = buildBreadcrumbSchema(locale, [
+        { name: t("CraftorNavbar.linkHome"), path: "/" },
+        { name: t("CraftorNavbar.linkBlog"), path: "/blog" },
+        ...(parent ? [{ name: parent.title, path: `/blog/${parent.slug}` }] : []),
+        { name: title, path: postPath },
+    ]);
 
     // Standardized BlogPosting Schema
     const blogPostingSchema = {
@@ -2099,14 +2042,13 @@ export default async function BlogPostPage({
         "publisher": {
             "@type": "Organization",
             "name": "ResumeCraftor",
-            "url": `${baseUrl}/`,
+            "url": `${BASE_URL}/`,
             "logo": {
                 "@type": "ImageObject",
-                "url": `${baseUrl}/logo.png`
+                "url": `${BASE_URL}/logo.png`
             }
         },
         "datePublished": `${date}T09:00:00+00:00`,
-        "dateModified": `${date}T09:00:00+00:00`,
         ...(keywords && { "keywords": keywords.join(", ") }),
         ...(wordCount && { "wordCount": wordCount }),
         "inLanguage": locale,
@@ -2166,11 +2108,15 @@ export default async function BlogPostPage({
                     </div>
 
                     {/* Featured Image */}
-                    <div className="aspect-[21/9] rounded-3xl overflow-hidden mb-16 bg-gray-100 shadow-2xl">
-                        <img
+                    <div className="relative aspect-[21/9] rounded-3xl overflow-hidden mb-16 bg-gray-100 shadow-2xl">
+                        <Image
                             src={image}
                             alt={title}
-                            className="w-full h-full object-cover"
+                            fill
+                            sizes="(max-width: 56rem) calc(100vw - 3rem), 53rem"
+                            loading="eager"
+                            fetchPriority="high"
+                            className="object-cover"
                         />
                     </div>
 

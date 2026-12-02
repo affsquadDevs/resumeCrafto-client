@@ -1,15 +1,18 @@
-import { faqs } from "@/lib/faq-data";
+import { useLocale } from "next-intl";
+import { getFaqs } from "@/lib/faq-data";
 
 export default function FAQSchema() {
+    const locale = useLocale();
     const schema = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "mainEntity": faqs.map((f) => ({
+        "inLanguage": locale,
+        "mainEntity": getFaqs(locale).map(([question, answer]) => ({
             "@type": "Question",
-            "name": f.question,
+            "name": question,
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": f.answer
+                "text": answer
             }
         }))
     };

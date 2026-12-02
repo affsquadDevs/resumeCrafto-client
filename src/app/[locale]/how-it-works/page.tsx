@@ -5,23 +5,12 @@ import { CraftorNavbar } from "@/components/dashboard/CraftorNavbar";
 import { DashboardFooter } from "@/components/dashboard/DashboardFooter";
 import { Footer } from "@/components/layout/Footer";
 import { Sparkles, FileText, Wand2, Download, Zap, Shield, Palette, Globe } from "lucide-react";
-import { buildAlternates, ogLocale, localizedUrl } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const { locale } = await params;
     const t = await getTranslations({ locale, namespace: "Meta" });
-    return {
-        title: t("howItWorksTitle"),
-        description: t("howItWorksDescription"),
-        alternates: buildAlternates("/how-it-works", locale),
-        openGraph: {
-            title: t("howItWorksTitle"),
-            description: t("howItWorksDescription"),
-            url: localizedUrl("/how-it-works", locale),
-            locale: ogLocale(locale),
-            type: "website",
-        },
-    };
+    return buildPageMetadata("/how-it-works", locale, t("howItWorksTitle"), t("howItWorksDescription"));
 }
 
 export default async function HowItWorksPage({ params }: { params: Promise<{ locale: string }> }) {

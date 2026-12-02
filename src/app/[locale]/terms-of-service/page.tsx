@@ -2,23 +2,12 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CraftorNavbar } from "@/components/dashboard/CraftorNavbar";
 import { DashboardFooter } from "@/components/dashboard/DashboardFooter";
-import { buildAlternates, ogLocale, localizedUrl } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const { locale } = await params;
     const t = await getTranslations({ locale, namespace: "Meta" });
-    return {
-        title: t("termsTitle"),
-        description: t("termsDescription"),
-        alternates: buildAlternates("/terms-of-service", locale),
-        openGraph: {
-            title: t("termsTitle"),
-            description: t("termsDescription"),
-            url: localizedUrl("/terms-of-service", locale),
-            locale: ogLocale(locale),
-            type: "website",
-        },
-    };
+    return buildPageMetadata("/terms-of-service", locale, t("termsTitle"), t("termsDescription"));
 }
 
 export default async function TermsOfServicePage({ params }: { params: Promise<{ locale: string }> }) {

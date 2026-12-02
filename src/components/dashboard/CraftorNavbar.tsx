@@ -8,13 +8,8 @@ import { usePathname, useRouter } from '@/i18n/navigation';
 import { LocaleSwitcher } from '@/components/layout/LocaleSwitcher';
 import { useSession, signOut } from 'next-auth/react';
 import { useUserStore } from '@/store/useUserStore';
-import dynamic from 'next/dynamic';
+import LiquidGlass from '@/components/ui/liquid-glass/LiquidGlass';
 import { useTranslations } from 'next-intl';
-
-const LiquidGlass = dynamic(() => import('@/components/ui/liquid-glass/LiquidGlass'), {
-    loading: () => <div className="w-full h-full bg-white/10 backdrop-blur-xl border border-white/10 rounded-full" />,
-    ssr: false
-});
 
 interface CraftorNavbarProps {
     mode?: 'default' | 'compact';
@@ -122,6 +117,7 @@ export const CraftorNavbar = ({ mode = 'default', title, backUrl = '/', activeTa
                             <Link
                                 key={link.href}
                                 href={link.href}
+                                aria-current={pathname === link.href ? 'page' : undefined}
                                 className={`
             text-[10px] font-bold uppercase tracking-[0.1em] md:tracking-[0.15em] transition-all px-3 md:px-5 py-2 rounded-full
             ${pathname === link.href
@@ -295,6 +291,7 @@ export const CraftorNavbar = ({ mode = 'default', title, backUrl = '/', activeTa
                                 <Link
                                     key={link.href}
                                     href={link.href}
+                                    aria-current={pathname === link.href ? 'page' : undefined}
                                     onClick={() => setIsMenuOpen(false)}
                                     className={`flex items-center justify-between px-6 py-4 rounded-xl font-bold transition-all ${pathname === link.href ? 'bg-purple-600 text-white' : 'text-gray-600 hover:bg-gray-50'}`}
                                 >

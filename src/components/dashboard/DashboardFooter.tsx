@@ -1,19 +1,19 @@
-"use client"
-
 import React from 'react';
 import { Link } from "@/i18n/navigation";
 import Image from 'next/image';
-import { Facebook, Youtube, Instagram, Twitter, Linkedin, Github, Mail, ArrowRight, AtSign as Threads } from 'lucide-react';
+import { Facebook, Youtube, Instagram, AtSign as Threads } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 export const DashboardFooter = () => {
     const t = useTranslations('DashboardFooter');
+    const examples = useTranslations('ResumeExamplesPage');
+    const meta = useTranslations('Meta');
     return (
         <footer className="bg-white border-t border-gray-100/50 pt-20 pb-10">
             <div className="max-w-7xl mx-auto px-6 md:px-10">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-20">
                     {/* Brand & Info */}
-                    <div className="lg:col-span-4 space-y-8">
+                    <div className="space-y-8">
                         <div>
                             <Link href="/" className="flex items-center gap-3 group mb-6">
                                 <div className="w-12 h-12 relative transition-transform group-hover:scale-110 duration-500">
@@ -56,14 +56,16 @@ export const DashboardFooter = () => {
                     </div>
 
                     {/* Navigation Columns */}
-                    <div className="lg:col-span-4 grid grid-cols-2 gap-8">
+                    <div className="grid grid-cols-2 gap-8">
                         <div className="space-y-6">
-                            <h4 className="text-gray-950 font-bold text-sm uppercase tracking-widest">{t('platformHeading')}</h4>
+                            <h2 className="text-gray-950 font-bold text-sm uppercase tracking-widest">{t('platformHeading')}</h2>
                             <ul className="space-y-4">
                                 {[
                                     { name: t('linkHome'), href: '/' },
                                     { name: t('linkHowItWorks'), href: '/how-it-works', emphasized: true },
-                                    { name: t('linkTemplates'), href: '/templates' }
+                                    { name: t('linkTemplates'), href: '/templates' },
+                                    { name: examples('heroTitle'), href: '/resume-examples' },
+                                    { name: meta('coverLetterTitle'), href: '/cover-letter-builder' },
                                 ].map((item) => (
                                     <li key={item.name}>
                                         <Link
@@ -82,7 +84,7 @@ export const DashboardFooter = () => {
                             </ul>
                         </div>
                         <div className="space-y-6">
-                            <h4 className="text-gray-950 font-bold text-sm uppercase tracking-widest">{t('companyHeading')}</h4>
+                            <h2 className="text-gray-950 font-bold text-sm uppercase tracking-widest">{t('companyHeading')}</h2>
                             <ul className="space-y-4">
                                 {[
                                     { name: t('linkAboutUs'), href: '/about' },
@@ -99,29 +101,6 @@ export const DashboardFooter = () => {
                                 ))}
                             </ul>
                         </div>
-                    </div>
-
-                    {/* Newsletter Section */}
-                    <div className="lg:col-span-4 space-y-6">
-                        <h4 className="text-gray-950 font-bold text-sm uppercase tracking-widest">{t('newsletterHeading')}</h4>
-                        <p className="text-gray-500 text-sm leading-relaxed">
-                            {t('newsletterDescription')}
-                        </p>
-                        <form className="relative group" onSubmit={(e) => e.preventDefault()}>
-                            <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none text-gray-400 transition-colors group-focus-within:text-purple-500">
-                                <Mail size={18} />
-                            </div>
-                            <input
-                                type="email"
-                                placeholder={t('emailPlaceholder')}
-                                aria-label={t('emailAriaLabel')}
-                                autoComplete="email"
-                                className="w-full bg-gray-50 border border-gray-100 rounded-2xl py-4 pl-12 pr-12 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 transition-all"
-                            />
-                            <button type="submit" aria-label={t('subscribeAriaLabel')} className="absolute right-2 top-2 bottom-2 px-4 bg-gray-950 text-white rounded-xl hover:bg-purple-600 transition-colors flex items-center justify-center">
-                                <ArrowRight size={18} />
-                            </button>
-                        </form>
                     </div>
                 </div>
 

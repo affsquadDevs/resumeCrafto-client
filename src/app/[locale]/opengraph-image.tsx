@@ -1,8 +1,6 @@
 import { ImageResponse } from "next/og";
 
-// Programmatic 1200x630 social card — replaces the mis-sized square og-image.png
-// for OpenGraph/Twitter previews on the home page and every route that inherits
-// the root metadata. Per-route opengraph-image / openGraph.images override this.
+// Shared 1200x630 social card for pages without a cover image.
 export const runtime = "nodejs";
 export const alt = "ResumeCraftor — Free ATS-Friendly Resume Builder";
 export const size = { width: 1200, height: 630 };

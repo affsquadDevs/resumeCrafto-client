@@ -5,23 +5,12 @@ import { ArrowRight } from 'lucide-react';
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CraftorNavbar } from '@/components/dashboard/CraftorNavbar';
 import { DashboardFooter } from '@/components/dashboard/DashboardFooter';
-import { buildAlternates, ogLocale, localizedUrl } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const { locale } = await params;
     const t = await getTranslations({ locale, namespace: "Meta" });
-    return {
-        title: t("aboutTitle"),
-        description: t("aboutDescription"),
-        alternates: buildAlternates("/about", locale),
-        openGraph: {
-            title: t("aboutTitle"),
-            description: t("aboutDescription"),
-            url: localizedUrl("/about", locale),
-            type: "website",
-            locale: ogLocale(locale),
-        },
-    };
+    return buildPageMetadata("/about", locale, t("aboutTitle"), t("aboutDescription"));
 }
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {

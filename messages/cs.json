@@ -80,10 +80,6 @@
     "disclaimer": "S obecnými dotazy, technickou podporou nebo otázkami týkajícími se účtu nás prosím kontaktujte na výše uvedeném e-mailu. Kontaktováním nás souhlasíte s tím, že vaše údaje budou použity výhradně k zodpovězení vašeho dotazu, v souladu s našimi <privacyLink>Zásadami ochrany osobních údajů</privacyLink>."
   },
   "CoverLetterBuilderPage": {
-    "heroBadge": "Tvorba motivačního dopisu zdarma",
-    "heroTitle": "Tvorba motivačního dopisu zdarma",
-    "heroDescription": "Spojte správný životopis s motivačním dopisem, který si opravdu přečtou. Náš bezplatný nástroj na tvorbu motivačních dopisů vás provede osvědčenou strukturou, pomůže vám přizpůsobit každý odstavec popisu pozice a udrží formátování přehledné, aby hladce prošlo systémy pro sledování uchazečů. Napište sebevědomý, profesionální dopis za pár minut, ne hodin.",
-    "heroCta": "Začít tvořit",
     "whyTitle": "Proč na vašem motivačním dopisu záleží",
     "whyParagraph1": "Váš životopis vyjmenovává, co jste dělali; váš motivační dopis vysvětluje, proč na tom pro tuto konkrétní roli záleží. Je to jediné místo, kde můžete svým vlastním hlasem propojit svou zkušenost s problémy, které se firma snaží vyřešit. Silný dopis promění hromadu odrážek v příběh, který si může náborář představit.",
     "whyParagraph2": "Mnoho uchazečů motivační dopis vynechá nebo vloží obecnou šablonu, což znamená, že promyšlený, na míru vytvořený dopis okamžitě vynikne. Když mají dva uchazeči podobné životopisy, ten, kdo roli jasně chápe a vyjádří svůj soulad s ní, má mnohem větší šanci dostat se na pohovor.",
@@ -118,12 +114,7 @@
     "tipMatchText": "Použijte stejné jméno, kontaktní údaje a vizuální styl v obou dokumentech. Prohlédněte si naše <link>šablony životopisů</link>, abyste udrželi přihlášku konzistentní a vyladěnou.",
     "tipShortLabel": "Udržte ho krátký a dvakrát si ho zkontrolujte.",
     "tipShortText": "Zůstaňte na jedné stránce, odstraňte vatu a přečtěte si dopis nahlas, abyste odhalili nešikovné formulace. Jediný překlep může pokazit jinak vynikající přihlášku, proto si jej před odesláním pečlivě zkontrolujte.",
-    "tipExamplesLabel": "Učte se ze skutečných příkladů.",
-    "tipExamplesText": "Náš <link>kariérní blog</link> rozebírá ukázkové dopisy, strategie pro ATS a tipy k životopisům, které můžete ihned uplatnit.",
-    "tipsCta": "Vytvořit motivační dopis",
     "faqTitle": "Často kladené otázky",
-    "faq1Question": "Je tvorba motivačního dopisu opravdu zdarma?",
-    "faq1Answer": "Ano. Svůj motivační dopis můžete strukturovat, napsat a doladit zcela zdarma. Začněte v nástroji na tvorbu životopisů, postupujte podle vedených sekcí a dokument exportujte, jakmile bude připraven k odeslání.",
     "faq2Question": "Jak dlouhý by měl motivační dopis být?",
     "faq2Answer": "Udržte ho na jedné stránce, obvykle tři až čtyři krátké odstavce a přibližně 250 až 400 slov. Náboráři jen prolétávají text, takže cílený dopis vyzdvihující dva či tři relevantní úspěchy předčí dlouhý a obecný.",
     "faq3Question": "Potřebuji jiný motivační dopis pro každou pozici?",
@@ -131,10 +122,7 @@
     "faq4Question": "Projde můj motivační dopis systémem ATS?",
     "faq4Answer": "Projde, pokud udržíte formátování přehledné. Použijte standardní nadpisy, vyhněte se tabulkám, obrázkům a textovým polím, ukládejte jako PDF, pokud není uvedeno jinak, a zopakujte několik přesných formulací z inzerátu, aby vás systém rozpoznal jako vhodného kandidáta.",
     "faq5Question": "Co mám dělat, když nemám žádnou přímou zkušenost?",
-    "faq5Answer": "Začněte přenositelnými dovednostmi a měřitelnými výsledky ze školy, stáží, dobrovolnictví nebo vedlejších projektů. Ukažte, jak tyto zkušenosti odpovídají odpovědnostem v inzerátu, a vyjádřete jasné nadšení pro učení se nové roli.",
-    "ctaTitle": "Připraveni napsat motivační dopis, který vám zajistí pohovory?",
-    "ctaDescription": "Vytvořte si v ResumeCraftor za pár minut motivační dopis na míru přívětivý pro ATS i odpovídající životopis.",
-    "ctaButton": "Začněte tvořit hned"
+    "faq5Answer": "Začněte přenositelnými dovednostmi a měřitelnými výsledky ze školy, stáží, dobrovolnictví nebo vedlejších projektů. Ukažte, jak tyto zkušenosti odpovídají odpovědnostem v inzerátu, a vyjádřete jasné nadšení pro učení se nové roli."
   },
   "CraftorNavbar": {
     "linkHome": "Domů",
@@ -453,8 +441,8 @@
     "templatesDescription": "Procházejte bezplatné, profesionálně navržené šablony životopisů přívětivé k ATS pro každou pozici a úroveň zkušeností. Upravte si oblíbenou během pár minut — bez registrace.",
     "resumeExamplesTitle": "Vzory CV podle profese a role — zdarma",
     "resumeExamplesDescription": "Procházejte bezplatné vzory životopisů přívětivé k ATS podle profese a pozice, s radami, klíčovými slovy a šablonami pro programátory, designéry, účetní a další.",
-    "coverLetterTitle": "Tvorba motivačního dopisu zdarma — k ATS",
-    "coverLetterDescription": "Napište motivační dopis, který vám zajistí pohovor, během pár minut. Použijte osvědčenou strukturu, přizpůsobte ho každé pozici a udržte ho přívětivý k ATS."
+    "coverLetterTitle": "Jak napsat motivační dopis",
+    "coverLetterDescription": "Naučte se napsat motivační dopis ve čtyřech krocích. Zjistěte, co uvést, jak ho přizpůsobit nabízené pozici a jak ho naformátovat."
   },
   "MobileDrawer": {
     "titleDesign": "Návrh a šablony",

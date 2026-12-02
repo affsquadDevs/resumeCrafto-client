@@ -2,7 +2,7 @@ import { CraftorNavbar } from "@/components/dashboard/CraftorNavbar";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { DashboardFooter } from "@/components/dashboard/DashboardFooter";
 import type { BlogPostMeta } from "@/lib/blog-data";
 
@@ -20,6 +20,7 @@ interface BlogListingProps {
 
 export function BlogListing({ posts, currentPage, totalPages }: BlogListingProps) {
     const t = useTranslations("BlogListing");
+    const locale = useLocale();
     return (
         <div className="min-h-screen bg-white selection:bg-purple-100 selection:text-purple-700">
             <CraftorNavbar />
@@ -56,16 +57,16 @@ export function BlogListing({ posts, currentPage, totalPages }: BlogListingProps
                                     </div>
                                 </div>
                                 <div className="p-8">
-                                    <h3 className="text-2xl font-black text-gray-900 mb-4 group-hover:text-purple-600 transition-colors leading-tight">
+                                    <h2 className="text-2xl font-black text-gray-900 mb-4 group-hover:text-purple-600 transition-colors leading-tight">
                                         {post.title}
-                                    </h3>
+                                    </h2>
                                     <p className="text-gray-600 mb-6 leading-relaxed line-clamp-3 font-medium">
                                         {post.excerpt}
                                     </p>
                                     <div className="flex flex-col gap-4 text-sm text-gray-500 pt-6 border-t border-gray-50 font-bold">
                                         <div className="flex items-center justify-between w-full">
                                             <span>{post.author}</span>
-                                            <span>{new Date(post.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+                                            <time dateTime={post.date}>{new Date(post.date).toLocaleDateString(locale, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>
                                         </div>
                                         <div className="flex items-center gap-2 text-purple-600">
                                             <span>{t("readArticle")}</span>

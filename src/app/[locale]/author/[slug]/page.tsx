@@ -7,7 +7,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { authors, getLocalizedAuthor } from "@/lib/authors";
 import { getLocalizedBlogPosts } from "@/lib/blog-data";
-import { buildAlternates, ogLocale, localizedUrl } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildPageMetadata, localizedUrl } from "@/lib/seo";
 
 export async function generateStaticParams() {
     return authors.map((author) => ({ slug: author.slug }));
@@ -25,19 +25,8 @@ export async function generateMetadata({
         return { title: "Author Not Found" };
     }
 
-    return {
-        title: author.name,
-        description: author.bio,
-        alternates: buildAlternates(`/author/${slug}`, locale),
-        openGraph: {
-            title: `${author.name} | ResumeCraftor`,
-            description: author.bio,
-            url: localizedUrl(`/author/${slug}`, locale),
-            siteName: "ResumeCraftor",
-            locale: ogLocale(locale),
-            type: "profile",
-        },
-    };
+    const metadata = buildPageMetadata(`/author/${slug}`, locale, author.name, author.bio);
+    return { ...metadata, openGraph: { ...metadata.openGraph, type: "profile" } };
 }
 
 export default async function AuthorPage({
@@ -47,38 +36,30 @@ export default async function AuthorPage({
 }) {
     const { locale, slug } = await params;
     setRequestLocale(locale);
-    const t = await getTranslations("AuthorPage");
     const author = getLocalizedAuthor(slug, locale);
 
     if (!author) {
         notFound();
     }
 
-    const canonical = `https://resumecraftor.com/author/${slug}`;
+    const [t, nav] = await Promise.all([
+        getTranslations("AuthorPage"),
+        getTranslations("CraftorNavbar"),
+    ]);
+    const path = `/author/${slug}`;
+    const canonical = localizedUrl(path, locale);
     const authorPosts = getLocalizedBlogPosts(locale).filter((post) => post.author === author.name);
 
-    const breadcrumbSchema = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://resumecraftor.com/",
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": author.name,
-                "item": canonical,
-            },
-        ],
-    };
+    const breadcrumbSchema = buildBreadcrumbSchema(locale, [
+        { name: nav("linkHome"), path: "/" },
+        { name: author.name, path },
+    ]);
 
     const profileSchema = {
         "@context": "https://schema.org",
         "@type": "ProfilePage",
+        "url": canonical,
+        "inLanguage": locale,
         "mainEntity": {
             "@type": author.type,
             "name": author.name,
