@@ -1,13 +1,10 @@
-'use client';
-
-import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { getFaqs } from '@/lib/faq-data';
 import { ChevronDown } from 'lucide-react';
-import { faqs } from '@/lib/faq-data';
+import { useLocale, useTranslations } from 'next-intl';
 
 export const FAQBlock = () => {
     const t = useTranslations('FAQBlock');
-    const [openIndex, setOpenIndex] = useState<number | null>(0);
+    const faqs = getFaqs(useLocale());
 
     return (
         <section className="px-6 md:px-10 py-20 bg-gray-50">
@@ -22,39 +19,27 @@ export const FAQBlock = () => {
                 </div>
 
                 <div className="space-y-3 sm:space-y-4">
-                    {faqs.map((faq, index) => (
-                        <div
-                            key={index}
-                            className="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-all"
+                    {faqs.map(([question, answer], index) => (
+                        <details
+                            key={question}
+                            name="home-faq"
+                            open={index === 0}
+                            className="group bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-shadow"
                         >
-                            <button
-                                onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                                className="w-full px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between text-left gap-3 sm:gap-4 hover:bg-gray-50 transition-colors"
-                            >
-                                <h3 className="text-base sm:text-lg font-bold text-gray-900 pr-2 sm:pr-4">
-                                    {faq.question}
-                                </h3>
+                            <summary className="flex items-center justify-between w-full px-4 sm:px-6 py-4 sm:py-5 text-left gap-3 sm:gap-4 cursor-pointer [&::-webkit-details-marker]:hidden hover:bg-gray-50 transition-colors">
+                                <span className="text-base sm:text-lg font-bold text-gray-900 pr-2 sm:pr-4">
+                                    {question}
+                                </span>
                                 <ChevronDown
-                                    className={`flex-shrink-0 text-purple-600 transition-transform ${openIndex === index ? 'rotate-180' : ''}`}
-                                    size={20} // трохи менше на мобільних
+                                    aria-hidden
+                                    className="shrink-0 text-purple-600 transition-transform group-open:rotate-180"
+                                    size={20}
                                 />
-                            </button>
-
-                            <div
-                                className={`overflow-hidden transition-all duration-300 ${openIndex === index ? 'max-h-96' : 'max-h-0'}`}
-                            >
-                                <div className="px-4 sm:px-6 pb-4 sm:pb-5 pt-2">
-                                    <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                                        {faq.answer.split('\n').map((part, i) => (
-                                            <span key={i}>
-                                                {part}
-                                                <br />
-                                            </span>
-                                        ))}
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
+                            </summary>
+                            <p className="px-4 sm:px-6 pb-4 sm:pb-5 pt-2 text-sm sm:text-base text-gray-600 leading-relaxed">
+                                {answer}
+                            </p>
+                        </details>
                     ))}
                 </div>
             </div>

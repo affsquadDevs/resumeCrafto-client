@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CraftorNavbar } from "@/components/dashboard/CraftorNavbar";
 import { DashboardFooter } from "@/components/dashboard/DashboardFooter";
 import { roles, getLocalizedRole } from "@/lib/roles";
-import { buildAlternates, ogLocale, localizedUrl } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 
 export async function generateStaticParams() {
     return roles.map((r) => ({ role: r.slug }));
@@ -23,20 +23,13 @@ export async function generateMetadata({
         return { title: "Resume Template Not Found" };
     }
 
-    const description = `${role.summary} Use our free, ATS-friendly ${role.title} resume template to build a polished resume in minutes.`;
-
-    return {
-        title: `${role.title} Resume Template`,
-        description,
-        openGraph: {
-            title: `${role.title} Resume Template`,
-            description,
-            url: localizedUrl(`/resume-templates/${role.slug}`, locale),
-            type: "website",
-            locale: ogLocale(locale),
-        },
-        alternates: buildAlternates(`/resume-templates/${role.slug}`, locale),
-    };
+    const t = await getTranslations({ locale, namespace: "RoleTemplatePage" });
+    return buildPageMetadata(
+        `/resume-templates/${role.slug}`,
+        locale,
+        t("heroTitle", { role: role.title }),
+        `${role.summary} ${t("ctaDescription")}`,
+    );
 }
 
 export default async function ResumeTemplateRolePage({
@@ -46,37 +39,22 @@ export default async function ResumeTemplateRolePage({
 }) {
     const { locale, role: slug } = await params;
     setRequestLocale(locale);
-    const t = await getTranslations("RoleTemplatePage");
     const role = getLocalizedRole(slug, locale);
 
     if (!role) {
         notFound();
     }
 
-    const breadcrumbSchema = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://resumecraftor.com/",
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Resume Templates",
-                "item": "https://resumecraftor.com/resume-examples",
-            },
-            {
-                "@type": "ListItem",
-                "position": 3,
-                "name": `${role.title} Resume Template`,
-                "item": `https://resumecraftor.com/resume-templates/${role.slug}`,
-            },
-        ],
-    };
+    const [t, nav, examples] = await Promise.all([
+        getTranslations("RoleTemplatePage"),
+        getTranslations("CraftorNavbar"),
+        getTranslations("ResumeExamplesPage"),
+    ]);
+    const breadcrumbSchema = buildBreadcrumbSchema(locale, [
+        { name: nav("linkHome"), path: "/" },
+        { name: examples("heroTitle"), path: "/resume-examples" },
+        { name: t("heroTitle", { role: role.title }), path: `/resume-templates/${role.slug}` },
+    ]);
 
     return (
         <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white overflow-hidden">

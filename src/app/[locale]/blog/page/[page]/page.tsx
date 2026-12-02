@@ -1,11 +1,26 @@
 import { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { blogPosts, getLocalizedBlogPosts } from "@/lib/blog-data";
 import { BlogListing, POSTS_PER_PAGE } from "@/components/dashboard/BlogListing";
 import { setRequestLocale, getTranslations } from "next-intl/server";
-import { buildAlternates, ogLocale, localizedUrl } from "@/lib/seo";
+import { getPathname } from "@/i18n/navigation";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 
 const totalPages = Math.max(1, Math.ceil(blogPosts.length / POSTS_PER_PAGE));
+
+function getBlogPageNumber(page: string, locale: string) {
+    const pageNum = Number(page);
+    if (!/^\d+$/.test(page) || pageNum < 1 || pageNum > totalPages) {
+        notFound();
+    }
+
+    if (pageNum === 1 || page !== String(pageNum)) {
+        const href = pageNum === 1 ? "/blog" : `/blog/page/${pageNum}`;
+        permanentRedirect(getPathname({ href, locale }));
+    }
+
+    return pageNum;
+}
 
 export function generateStaticParams() {
     // Page 1 lives at /blog; generate /blog/page/2 ... /blog/page/N
@@ -20,21 +35,14 @@ export async function generateMetadata({
     params: Promise<{ locale: string; page: string }>;
 }): Promise<Metadata> {
     const { locale, page } = await params;
+    const pageNum = getBlogPageNumber(page, locale);
     const t = await getTranslations({ locale, namespace: "Meta" });
-    const pageNum = Number(page);
-    return {
-        title: t("blogPageTitle", { page: pageNum }),
-        description: t("blogPageDescription", { page: pageNum }),
-        alternates: buildAlternates(`/blog/page/${pageNum}`, locale),
-        openGraph: {
-            title: t("blogPageTitle", { page: pageNum }),
-            description: t("blogPageDescription", { page: pageNum }),
-            url: localizedUrl(`/blog/page/${pageNum}`, locale),
-            siteName: "ResumeCraftor",
-            locale: ogLocale(locale),
-            type: "website",
-        },
-    };
+    return buildPageMetadata(
+        `/blog/page/${pageNum}`,
+        locale,
+        t("blogPageTitle", { page: pageNum }),
+        t("blogPageDescription", { page: pageNum }),
+    );
 }
 
 export default async function BlogPaginatedPage({
@@ -44,25 +52,20 @@ export default async function BlogPaginatedPage({
 }) {
     const { locale, page } = await params;
     setRequestLocale(locale);
-    const pageNum = Number(page);
-
-    // Page 1 canonically lives at /blog; reject invalid/out-of-range pages.
-    if (!Number.isInteger(pageNum) || pageNum < 2 || pageNum > totalPages) {
-        notFound();
-    }
+    const pageNum = getBlogPageNumber(page, locale);
+    const [nav, meta] = await Promise.all([
+        getTranslations("CraftorNavbar"),
+        getTranslations("Meta"),
+    ]);
 
     const start = (pageNum - 1) * POSTS_PER_PAGE;
     const posts = getLocalizedBlogPosts(locale).slice(start, start + POSTS_PER_PAGE);
 
-    const breadcrumbSchema = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://resumecraftor.com/" },
-            { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://resumecraftor.com/blog" },
-            { "@type": "ListItem", "position": 3, "name": `Page ${pageNum}`, "item": `https://resumecraftor.com/blog/page/${pageNum}` },
-        ],
-    };
+    const breadcrumbSchema = buildBreadcrumbSchema(locale, [
+        { name: nav("linkHome"), path: "/" },
+        { name: nav("linkBlog"), path: "/blog" },
+        { name: meta("blogPageTitle", { page: pageNum }), path: `/blog/page/${pageNum}` },
+    ]);
 
     return (
         <>

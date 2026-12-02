@@ -1,24 +1,14 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { buildAlternates, ogLocale, localizedUrl } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
+import { Link } from "@/i18n/navigation";
 import EditorPage from '@/components/views/EditorPage';
 import WebApplicationSchema from '@/components/seo/WebApplicationSchema';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Meta" });
-  return {
-    title: t("resumeBuilderTitle"),
-    description: t("resumeBuilderDescription"),
-    alternates: buildAlternates("/resume-builder", locale),
-    openGraph: {
-      title: t("resumeBuilderTitle"),
-      description: t("resumeBuilderDescription"),
-      url: localizedUrl("/resume-builder", locale),
-      locale: ogLocale(locale),
-      type: "website"
-    }
-  };
+  return buildPageMetadata("/resume-builder", locale, t("resumeBuilderTitle"), t("resumeBuilderDescription"));
 }
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
@@ -27,13 +17,13 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const t = await getTranslations("ResumeBuilderPage");
   return (
     <>
-      <WebApplicationSchema />
+      <WebApplicationSchema locale={locale} />
       <section className="sr-only">
         <h1>{t("srHeading")}</h1>
         <p>
           {t.rich("srDescription", {
-            templatesLink: (chunks) => <a href="/templates">{chunks}</a>,
-            blogLink: (chunks) => <a href="/blog">{chunks}</a>,
+            templatesLink: (chunks) => <Link href="/templates">{chunks}</Link>,
+            blogLink: (chunks) => <Link href="/blog">{chunks}</Link>,
           })}
         </p>
       </section>

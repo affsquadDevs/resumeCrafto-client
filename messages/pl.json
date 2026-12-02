@@ -80,10 +80,6 @@
     "disclaimer": "W przypadku pytań ogólnych, pomocy technicznej lub spraw związanych z kontem skontaktuj się z nami, korzystając z powyższego adresu e-mail. Kontaktując się z nami, zgadzasz się, że Twoje dane zostaną wykorzystane wyłącznie w celu udzielenia odpowiedzi na Twoje zapytanie, zgodnie z naszą <privacyLink>Polityką prywatności</privacyLink>."
   },
   "CoverLetterBuilderPage": {
-    "heroBadge": "Darmowy kreator listów motywacyjnych",
-    "heroTitle": "Darmowy kreator listów motywacyjnych",
-    "heroDescription": "Połącz odpowiednie CV z listem motywacyjnym, który naprawdę zostanie przeczytany. Nasz darmowy kreator listów motywacyjnych przeprowadzi Cię przez sprawdzoną strukturę, pomoże dopasować każdy akapit do opisu stanowiska i zadba o przejrzyste formatowanie, dzięki któremu list bez problemu przejdzie przez systemy śledzenia kandydatów. Napisz pewny i profesjonalny list w kilka minut, a nie godzin.",
-    "heroCta": "Zacznij tworzyć",
     "whyTitle": "Dlaczego Twój list motywacyjny ma znaczenie",
     "whyParagraph1": "Twoje CV wymienia to, co osiągnąłeś; list motywacyjny wyjaśnia, dlaczego ma to znaczenie dla tego konkretnego stanowiska. To jedyne miejsce, w którym możesz własnymi słowami połączyć swoje doświadczenie z problemami, które firma stara się rozwiązać. Mocny list zmienia listę punktów w historię, którą rekruter może sobie wyobrazić.",
     "whyParagraph2": "Wielu kandydatów pomija list motywacyjny lub wkleja ogólny szablon, co sprawia, że przemyślany, dopasowany list od razu się wyróżnia. Gdy dwóch kandydatów ma podobne CV, ten, który jasno rozumie stanowisko i potrafi wykazać swoje dopasowanie, ma znacznie większe szanse na zaproszenie na rozmowę.",
@@ -118,12 +114,7 @@
     "tipMatchText": "Użyj tego samego imienia i nazwiska, danych kontaktowych oraz stylu wizualnego w obu dokumentach. Przejrzyj nasze <link>szablony CV</link>, aby Twoja aplikacja była spójna i dopracowana.",
     "tipShortLabel": "Pisz krótko i sprawdź list dwukrotnie.",
     "tipShortText": "Zmieść się na jednej stronie, wytnij zbędne słowa i przeczytaj list na głos, aby wychwycić niezgrabne sformułowania. Pojedyncza literówka może przekreślić poza tym znakomitą aplikację, więc dokładnie sprawdź list przed wysłaniem.",
-    "tipExamplesLabel": "Ucz się na prawdziwych przykładach.",
-    "tipExamplesText": "Nasz <link>blog o karierze</link> analizuje przykładowe listy, strategie ATS i wskazówki dotyczące CV, które możesz od razu zastosować.",
-    "tipsCta": "Stwórz swój list motywacyjny",
     "faqTitle": "Najczęściej zadawane pytania",
-    "faq1Question": "Czy kreator listów motywacyjnych jest naprawdę darmowy?",
-    "faq1Answer": "Tak. Możesz uporządkować, napisać i dopracować swój list motywacyjny bez żadnych opłat. Zacznij od kreatora CV, postępuj zgodnie z podpowiadanymi sekcjami i wyeksportuj dokument, gdy będzie gotowy do wysłania.",
     "faq2Question": "Jak długi powinien być list motywacyjny?",
     "faq2Answer": "Powinien zmieścić się na jednej stronie, zwykle są to trzy lub cztery krótkie akapity i około 250–400 słów. Rekruterzy przeglądają dokumenty pobieżnie, więc zwięzły list podkreślający dwa lub trzy istotne osiągnięcia sprawdza się lepiej niż długi i ogólnikowy.",
     "faq3Question": "Czy potrzebuję innego listu motywacyjnego do każdej oferty?",
@@ -131,10 +122,7 @@
     "faq4Question": "Czy mój list motywacyjny przejdzie przez ATS?",
     "faq4Answer": "Przejdzie, jeśli zachowasz przejrzyste formatowanie. Stosuj standardowe nagłówki, unikaj tabel, obrazów i pól tekstowych, zapisuj plik jako PDF, chyba że wskazano inaczej, i powtórz kilka dokładnych sformułowań z ogłoszenia, aby system rozpoznał Cię jako pasującego kandydata.",
     "faq5Question": "Co zrobić, jeśli nie mam bezpośredniego doświadczenia?",
-    "faq5Answer": "Postaw na umiejętności przenośne i mierzalne rezultaty ze szkoły, praktyk, wolontariatu lub projektów pobocznych. Pokaż, jak te doświadczenia odpowiadają obowiązkom z ogłoszenia, i wyraź wyraźny entuzjazm do nauki w nowej roli.",
-    "ctaTitle": "Gotowy, aby napisać list motywacyjny, który zapewni rozmowy?",
-    "ctaDescription": "Stwórz dopasowany, zgodny z ATS list motywacyjny i pasujące CV w kilka minut dzięki ResumeCraftor.",
-    "ctaButton": "Zacznij tworzyć teraz"
+    "faq5Answer": "Postaw na umiejętności przenośne i mierzalne rezultaty ze szkoły, praktyk, wolontariatu lub projektów pobocznych. Pokaż, jak te doświadczenia odpowiadają obowiązkom z ogłoszenia, i wyraź wyraźny entuzjazm do nauki w nowej roli."
   },
   "CraftorNavbar": {
     "linkHome": "Strona główna",
@@ -453,8 +441,8 @@
     "templatesDescription": "Przeglądaj darmowe, profesjonalnie zaprojektowane szablony CV zgodne z ATS dla każdego stanowiska i poziomu doświadczenia. Dostosuj ulubiony w kilka minut.",
     "resumeExamplesTitle": "Przykłady CV według stanowisk — darmowe wzory",
     "resumeExamplesDescription": "Przeglądaj darmowe, zgodne z ATS przykłady CV według stanowisk, z poradami, słowami kluczowymi i szablonami dla programistów, projektantów, księgowych i innych.",
-    "coverLetterTitle": "Darmowy kreator listów motywacyjnych pod ATS",
-    "coverLetterDescription": "Napisz skuteczny list motywacyjny w kilka minut z naszym darmowym kreatorem. Zastosuj sprawdzoną strukturę, dopasuj go do oferty i zachowaj zgodność z ATS."
+    "coverLetterTitle": "Jak napisać list motywacyjny",
+    "coverLetterDescription": "Dowiedz się, jak napisać list motywacyjny w czterech krokach. Sprawdź, co w nim zawrzeć, jak dopasować go do oferty i jak go sformatować."
   },
   "MobileDrawer": {
     "titleDesign": "Projekt i szablony",

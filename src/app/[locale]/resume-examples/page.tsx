@@ -4,62 +4,42 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CraftorNavbar } from "@/components/dashboard/CraftorNavbar";
 import { DashboardFooter } from "@/components/dashboard/DashboardFooter";
 import { getLocalizedRoles } from "@/lib/roles";
-import { buildAlternates, ogLocale, localizedUrl } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildPageMetadata, localizedUrl } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const { locale } = await params;
     const t = await getTranslations({ locale, namespace: "Meta" });
-    return {
-        title: t("resumeExamplesTitle"),
-        description: t("resumeExamplesDescription"),
-        openGraph: {
-            title: t("resumeExamplesTitle"),
-            description: t("resumeExamplesDescription"),
-            url: localizedUrl("/resume-examples", locale),
-            type: "website",
-            locale: ogLocale(locale),
-        },
-        alternates: buildAlternates("/resume-examples", locale),
-    };
+    return buildPageMetadata("/resume-examples", locale, t("resumeExamplesTitle"), t("resumeExamplesDescription"));
 }
 
 export default async function ResumeExamplesPage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;
     setRequestLocale(locale);
-    const t = await getTranslations("ResumeExamplesPage");
+    const [t, nav, template] = await Promise.all([
+        getTranslations("ResumeExamplesPage"),
+        getTranslations("CraftorNavbar"),
+        getTranslations("RoleTemplatePage"),
+    ]);
     const localizedRoles = getLocalizedRoles(locale);
 
-    const breadcrumbSchema = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://resumecraftor.com/",
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Resume Examples",
-                "item": "https://resumecraftor.com/resume-examples",
-            },
-        ],
-    };
+    const breadcrumbSchema = buildBreadcrumbSchema(locale, [
+        { name: nav("linkHome"), path: "/" },
+        { name: t("heroTitle"), path: "/resume-examples" },
+    ]);
 
     const collectionSchema = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        "name": "Resume Examples by Job & Role",
-        "url": "https://resumecraftor.com/resume-examples",
+        "name": t("heroTitle"),
+        "url": localizedUrl("/resume-examples", locale),
+        "inLanguage": locale,
         "mainEntity": {
             "@type": "ItemList",
             "itemListElement": localizedRoles.map((role, i) => ({
                 "@type": "ListItem",
                 "position": i + 1,
-                "name": `${role.title} Resume Template`,
-                "url": `https://resumecraftor.com/resume-templates/${role.slug}`,
+                "name": template("heroTitle", { role: role.title }),
+                "url": localizedUrl(`/resume-templates/${role.slug}`, locale),
             })),
         },
     };

@@ -80,10 +80,6 @@
     "disclaimer": "Para questões gerais, apoio técnico ou pedidos relacionados com a conta, contacte-nos através do email acima. Ao contactar-nos, concorda que as suas informações sejam utilizadas exclusivamente para responder ao seu pedido, em conformidade com a nossa <privacyLink>Política de Privacidade</privacyLink>."
   },
   "CoverLetterBuilderPage": {
-    "heroBadge": "Criador gratuito de cartas de apresentação",
-    "heroTitle": "Criador gratuito de cartas de apresentação",
-    "heroDescription": "Combine o currículo certo com uma carta de apresentação que é realmente lida. O nosso criador gratuito de cartas de apresentação guia-o através de uma estrutura comprovada, ajuda-o a adaptar cada parágrafo à descrição da função e mantém a formatação limpa para que passe sem problemas pelos sistemas de seguimento de candidaturas. Escreva uma carta confiante e profissional em minutos, não em horas.",
-    "heroCta": "Comece a criar",
     "whyTitle": "Por que razão a sua carta de apresentação é importante",
     "whyParagraph1": "O seu currículo enumera o que já fez; a sua carta de apresentação explica por que razão isso é relevante para esta função em particular. É o único lugar onde pode ligar os pontos entre a sua experiência e os problemas que uma empresa procura resolver, com a sua própria voz. Uma carta forte transforma uma lista de tópicos numa história que o responsável pela contratação consegue imaginar.",
     "whyParagraph2": "Muitos candidatos ignoram a carta de apresentação ou colam um modelo genérico, o que significa que uma carta cuidada e adaptada se destaca de imediato. Quando dois candidatos têm currículos semelhantes, aquele que compreende claramente a função e expressa a sua adequação tem muito mais probabilidades de conseguir a entrevista.",
@@ -118,12 +114,7 @@
     "tipMatchText": "Utilize o mesmo nome, dados de contacto e estilo visual em ambos os documentos. Explore os nossos <link>modelos de currículo</link> para manter a sua candidatura coerente e cuidada.",
     "tipShortLabel": "Mantenha-a curta e reveja-a duas vezes.",
     "tipShortText": "Fique-se por uma página, corte o que é supérfluo e leia a carta em voz alta para detetar frases pouco naturais. Um único erro pode arruinar uma candidatura excelente, por isso reveja com atenção antes de enviar.",
-    "tipExamplesLabel": "Aprenda com exemplos reais.",
-    "tipExamplesText": "O nosso <link>blogue de carreira</link> analisa cartas de exemplo, estratégias de ATS e dicas de currículo que pode aplicar de imediato.",
-    "tipsCta": "Crie a sua carta de apresentação",
     "faqTitle": "Perguntas frequentes",
-    "faq1Question": "O criador de cartas de apresentação é mesmo gratuito?",
-    "faq1Answer": "Sim. Pode estruturar, escrever e aperfeiçoar a sua carta de apresentação sem qualquer custo. Comece a partir do criador de currículos, siga as secções guiadas e exporte o seu documento quando estiver pronto para enviar.",
     "faq2Question": "Qual deve ser o comprimento de uma carta de apresentação?",
     "faq2Answer": "Mantenha-a numa única página, normalmente três a quatro parágrafos curtos e cerca de 250 a 400 palavras. Os responsáveis pela contratação leem na diagonal, por isso uma carta focada que destaque duas ou três conquistas relevantes supera uma carta longa e genérica.",
     "faq3Question": "Preciso de uma carta de apresentação diferente para cada emprego?",
@@ -131,10 +122,7 @@
     "faq4Question": "A minha carta de apresentação vai passar num ATS?",
     "faq4Answer": "Sim, se mantiver a formatação limpa. Utilize títulos padrão, evite tabelas, imagens e caixas de texto, guarde como PDF salvo indicação em contrário e reproduza algumas frases exatas do anúncio para que o sistema o reconheça como uma correspondência relevante.",
     "faq5Question": "O que devo fazer se não tiver experiência direta?",
-    "faq5Answer": "Comece pelas competências transferíveis e por resultados mensuráveis obtidos na escola, em estágios, em voluntariado ou em projetos pessoais. Mostre como essas experiências se relacionam com as responsabilidades do anúncio e demonstre um entusiasmo claro por aprender a função.",
-    "ctaTitle": "Pronto para escrever uma carta de apresentação que consegue entrevistas?",
-    "ctaDescription": "Crie uma carta de apresentação adaptada e compatível com ATS e um currículo a condizer em minutos com a ResumeCraftor.",
-    "ctaButton": "Comece a criar agora"
+    "faq5Answer": "Comece pelas competências transferíveis e por resultados mensuráveis obtidos na escola, em estágios, em voluntariado ou em projetos pessoais. Mostre como essas experiências se relacionam com as responsabilidades do anúncio e demonstre um entusiasmo claro por aprender a função."
   },
   "CraftorNavbar": {
     "linkHome": "Início",
@@ -453,8 +441,8 @@
     "templatesDescription": "Explore modelos de currículo gratuitos, com design profissional e compatíveis com ATS para qualquer função. Personalize o seu favorito em minutos — sem registo.",
     "resumeExamplesTitle": "Exemplos de CV por Profissão — Modelos Grátis",
     "resumeExamplesDescription": "Explore exemplos de currículo gratuitos e compatíveis com ATS por função, com dicas, palavras-chave e modelos para engenheiros, designers, contabilistas e muito mais.",
-    "coverLetterTitle": "Criador de Carta de Apresentação Grátis",
-    "coverLetterDescription": "Escreva uma carta de apresentação vencedora em minutos com o nosso criador gratuito. Siga uma estrutura comprovada, adapte-a a qualquer vaga e mantenha-a compatível com ATS."
+    "coverLetterTitle": "Como escrever uma carta de apresentação",
+    "coverLetterDescription": "Saiba como escrever uma carta de apresentação em quatro passos. Veja o que incluir, como adaptá-la à vaga e como formatá-la."
   },
   "MobileDrawer": {
     "titleDesign": "Design e modelos",

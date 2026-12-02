@@ -80,10 +80,6 @@
     "disclaimer": "Per domande generali, supporto tecnico o richieste relative all'account, contattaci utilizzando l'email indicata sopra. Contattandoci, accetti che le tue informazioni vengano utilizzate esclusivamente per rispondere alla tua richiesta, in conformità con la nostra <privacyLink>Informativa sulla privacy</privacyLink>."
   },
   "CoverLetterBuilderPage": {
-    "heroBadge": "Generatore gratuito di lettere di presentazione",
-    "heroTitle": "Generatore gratuito di lettere di presentazione",
-    "heroDescription": "Abbina il curriculum giusto a una lettera di presentazione che venga davvero letta. Il nostro generatore gratuito di lettere di presentazione ti guida attraverso una struttura collaudata, ti aiuta a personalizzare ogni paragrafo in base all'offerta di lavoro e mantiene la formattazione pulita affinché superi i sistemi di tracciamento delle candidature. Scrivi una lettera professionale e convincente in pochi minuti, non ore.",
-    "heroCta": "Inizia a creare",
     "whyTitle": "Perché la tua lettera di presentazione è importante",
     "whyParagraph1": "Il tuo curriculum elenca ciò che hai fatto; la lettera di presentazione spiega perché tutto ciò è rilevante per questo specifico ruolo. È l'unico spazio in cui puoi collegare i punti tra la tua esperienza e i problemi che un'azienda sta cercando di risolvere, con la tua voce. Una lettera efficace trasforma un elenco di punti elenco in una storia che un responsabile delle assunzioni può immaginare.",
     "whyParagraph2": "Molti candidati saltano la lettera di presentazione o incollano un modello generico, il che significa che una lettera ponderata e personalizzata si distingue immediatamente. Quando due candidati hanno curriculum simili, chi comprende chiaramente il ruolo e sa spiegare il proprio valore ha molte più probabilità di ottenere il colloquio.",
@@ -118,12 +114,7 @@
     "tipMatchText": "Usa lo stesso nome, gli stessi recapiti e lo stesso stile visivo in entrambi i documenti. Sfoglia i nostri <link>modelli di curriculum</link> per mantenere la tua candidatura coerente e curata.",
     "tipShortLabel": "Mantienila breve e rileggila due volte.",
     "tipShortText": "Resta in una sola pagina, elimina le frasi superflue e leggi la lettera ad alta voce per individuare passaggi poco scorrevoli. Un solo errore di battitura può rovinare una candidatura altrimenti eccellente, quindi rivedila con attenzione prima di inviarla.",
-    "tipExamplesLabel": "Impara dagli esempi reali.",
-    "tipExamplesText": "Il nostro <link>blog dedicato alla carriera</link> analizza lettere di esempio, strategie ATS e consigli sul curriculum che puoi applicare subito.",
-    "tipsCta": "Crea la tua lettera di presentazione",
     "faqTitle": "Domande frequenti",
-    "faq1Question": "Il generatore di lettere di presentazione è davvero gratuito?",
-    "faq1Answer": "Sì. Puoi strutturare, scrivere e perfezionare la tua lettera di presentazione senza alcun costo. Parti dal generatore di curriculum, segui le sezioni guidate ed esporta il tuo documento quando è pronto per l'invio.",
     "faq2Question": "Quanto dovrebbe essere lunga una lettera di presentazione?",
     "faq2Answer": "Mantienila in una sola pagina, in genere da tre a quattro brevi paragrafi e circa 250-400 parole. I responsabili delle assunzioni leggono velocemente, quindi una lettera mirata che mette in luce due o tre risultati rilevanti rende più di una lunga e generica.",
     "faq3Question": "Mi serve una lettera di presentazione diversa per ogni lavoro?",
@@ -131,10 +122,7 @@
     "faq4Question": "La mia lettera di presentazione supererà un ATS?",
     "faq4Answer": "Lo farà se mantieni la formattazione pulita. Usa intestazioni standard, evita tabelle, immagini e caselle di testo, salva in formato PDF salvo diversa indicazione e riprendi alcune frasi esatte dall'offerta di lavoro affinché il sistema ti riconosca come candidato pertinente.",
     "faq5Question": "Cosa devo fare se non ho esperienza diretta?",
-    "faq5Answer": "Punta sulle competenze trasferibili e sui risultati misurabili ottenuti durante gli studi, i tirocini, il volontariato o i progetti personali. Mostra come quelle esperienze si collegano alle responsabilità dell'annuncio ed esprimi un chiaro entusiasmo nell'apprendere il ruolo.",
-    "ctaTitle": "Pronto a scrivere una lettera di presentazione che porta a colloqui?",
-    "ctaDescription": "Crea una lettera di presentazione personalizzata e compatibile con gli ATS e un curriculum abbinato in pochi minuti con ResumeCraftor.",
-    "ctaButton": "Inizia a creare ora"
+    "faq5Answer": "Punta sulle competenze trasferibili e sui risultati misurabili ottenuti durante gli studi, i tirocini, il volontariato o i progetti personali. Mostra come quelle esperienze si collegano alle responsabilità dell'annuncio ed esprimi un chiaro entusiasmo nell'apprendere il ruolo."
   },
   "CraftorNavbar": {
     "linkHome": "Home",
@@ -453,8 +441,8 @@
     "templatesDescription": "Sfoglia modelli di CV gratuiti, dal design professionale e compatibili ATS, per ogni ruolo e livello di esperienza. Personalizza il tuo preferito in pochi minuti.",
     "resumeExamplesTitle": "Esempi di CV per Ruolo e Lavoro — Gratis",
     "resumeExamplesDescription": "Sfoglia esempi di CV gratuiti e compatibili ATS per professione e ruolo, con consigli, parole chiave e modelli su misura per sviluppatori, designer, contabili e altri.",
-    "coverLetterTitle": "Creatore di Lettere di Presentazione Gratis",
-    "coverLetterDescription": "Scrivi una lettera di presentazione vincente in pochi minuti con il nostro strumento gratuito. Segui una struttura collaudata, adattala a ogni offerta e rendila ATS-friendly."
+    "coverLetterTitle": "Come scrivere una lettera di presentazione",
+    "coverLetterDescription": "Scopri come scrivere una lettera di presentazione in quattro passaggi. Impara cosa includere, come adattarla al ruolo e come impaginarla."
   },
   "MobileDrawer": {
     "titleDesign": "Design e modelli",

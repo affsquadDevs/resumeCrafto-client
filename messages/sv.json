@@ -80,10 +80,6 @@
     "disclaimer": "För allmänna frågor, teknisk support eller kontorelaterade ärenden, kontakta oss via e-postadressen ovan. Genom att kontakta oss godkänner du att din information endast används för att besvara din förfrågan, i enlighet med vår <privacyLink>integritetspolicy</privacyLink>."
   },
   "CoverLetterBuilderPage": {
-    "heroBadge": "Gratis verktyg för personligt brev",
-    "heroTitle": "Gratis verktyg för personligt brev",
-    "heroDescription": "Komplettera rätt CV med ett personligt brev som faktiskt blir läst. Vårt gratis verktyg guidar dig genom en beprövad struktur, hjälper dig att anpassa varje stycke till jobbannonsen och håller formateringen ren så att det passerar system för kandidatspårning (ATS). Skriv ett självsäkert, professionellt brev på minuter, inte timmar.",
-    "heroCta": "Börja skapa",
     "whyTitle": "Varför ditt personliga brev spelar roll",
     "whyParagraph1": "Ditt CV listar vad du har gjort; ditt personliga brev förklarar varför det spelar roll för just denna roll. Det är den enda plats där du kan koppla samman din erfarenhet med de problem ett företag försöker lösa, med din egen röst. Ett starkt brev förvandlar en hög med punktlistor till en berättelse som en rekryterande chef kan föreställa sig.",
     "whyParagraph2": "Många kandidater hoppar över det personliga brevet eller klistrar in en generisk mall, vilket innebär att ett genomtänkt och anpassat brev omedelbart sticker ut. När två sökande har liknande CV:n är den som tydligt förstår rollen och formulerar sin lämplighet betydligt mer benägen att få intervjun.",
@@ -118,12 +114,7 @@
     "tipMatchText": "Använd samma namn, kontaktuppgifter och visuella stil i båda dokumenten. Bläddra bland våra <link>CV-mallar</link> för att hålla din ansökan konsekvent och polerad.",
     "tipShortLabel": "Håll det kort och korrekturläs det två gånger.",
     "tipShortText": "Håll dig till en sida, skär bort utfyllnad och läs ditt brev högt för att fånga klumpiga formuleringar. Ett enda stavfel kan rasera en annars utmärkt ansökan, så granska noggrant innan du skickar.",
-    "tipExamplesLabel": "Lär av riktiga exempel.",
-    "tipExamplesText": "Vår <link>karriärblogg</link> bryter ner exempelbrev, ATS-strategier och CV-tips som du kan använda direkt.",
-    "tipsCta": "Skapa ditt personliga brev",
     "faqTitle": "Vanliga frågor",
-    "faq1Question": "Är verktyget för personligt brev verkligen gratis?",
-    "faq1Answer": "Ja. Du kan strukturera, skriva och förfina ditt personliga brev utan kostnad. Börja i CV-verktyget, följ de guidade avsnitten och exportera ditt dokument när det är klart att skicka.",
     "faq2Question": "Hur långt ska ett personligt brev vara?",
     "faq2Answer": "Håll det till en sida, vanligtvis tre till fyra korta stycken och runt 250 till 400 ord. Rekryterande chefer skummar igenom, så ett fokuserat brev som lyfter fram två eller tre relevanta prestationer presterar bättre än ett långt och generiskt.",
     "faq3Question": "Behöver jag ett nytt personligt brev för varje jobb?",
@@ -131,10 +122,7 @@
     "faq4Question": "Kommer mitt personliga brev att passera ett ATS?",
     "faq4Answer": "Det gör det om du håller formateringen ren. Använd standardrubriker, undvik tabeller, bilder och textrutor, spara som PDF om inget annat anges och spegla några exakta fraser från jobbannonsen så att systemet känner igen dig som en relevant matchning.",
     "faq5Question": "Vad ska jag göra om jag saknar direkt erfarenhet?",
-    "faq5Answer": "Led med överförbara färdigheter och mätbara resultat från studier, praktik, volontärarbete eller egna projekt. Visa hur de erfarenheterna kopplar till ansvarsområdena i annonsen och uttryck tydlig entusiasm för att lära dig rollen.",
-    "ctaTitle": "Redo att skriva ett personligt brev som ger intervjuer?",
-    "ctaDescription": "Skapa ett anpassat, ATS-vänligt personligt brev och matchande CV på minuter med ResumeCraftor.",
-    "ctaButton": "Börja skapa nu"
+    "faq5Answer": "Led med överförbara färdigheter och mätbara resultat från studier, praktik, volontärarbete eller egna projekt. Visa hur de erfarenheterna kopplar till ansvarsområdena i annonsen och uttryck tydlig entusiasm för att lära dig rollen."
   },
   "CraftorNavbar": {
     "linkHome": "Hem",
@@ -453,8 +441,8 @@
     "templatesDescription": "Bläddra bland gratis, professionellt designade och ATS-vänliga CV-mallar för varje roll och erfarenhetsnivå. Anpassa din favorit på minuter — utan registrering.",
     "resumeExamplesTitle": "CV-exempel efter jobb och roll — Gratis",
     "resumeExamplesDescription": "Bläddra bland gratis, ATS-vänliga CV-exempel efter jobb och roll, med skräddarsydda tips, nyckelord och mallar för utvecklare, designers, ekonomer med mera.",
-    "coverLetterTitle": "Gratis personligt brev — Vinn intervjuer",
-    "coverLetterDescription": "Skriv ett personligt brev som ger jobb på några minuter med vårt gratis verktyg. Följ en beprövad struktur, anpassa det till varje jobb och håll det ATS-vänligt."
+    "coverLetterTitle": "Så skriver du ett personligt brev",
+    "coverLetterDescription": "Lär dig att skriva ett personligt brev i fyra steg. Se vad du ska ta med, hur du anpassar det till jobbet och hur du formaterar det."
   },
   "MobileDrawer": {
     "titleDesign": "Design och mallar",

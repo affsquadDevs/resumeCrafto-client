@@ -70,7 +70,7 @@ export const BlogPreview = () => {
                                         <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                                     </div>
                                     <span className="text-xs text-gray-400 font-bold">
-                                        {new Date(post.date).toLocaleDateString(locale, { month: 'short', day: 'numeric', year: 'numeric' })}
+                                        {new Date(post.date).toLocaleDateString(locale, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}
                                     </span>
                                 </div>
                             </div>

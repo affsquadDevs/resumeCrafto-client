@@ -1,16 +1,19 @@
-export default function WebApplicationSchema() {
+import { BASE_URL, localizedUrl } from "@/lib/seo";
+
+export default function WebApplicationSchema({ locale }: { locale: string }) {
+    const appUrl = localizedUrl("/resume-builder", locale);
     const schema = {
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "ResumeCraftor",
         "alternateName": "ResumeCraftor Resume & CV Builder",
-        "url": "https://resumecraftor.com/",
+        "url": appUrl,
         "applicationCategory": "BusinessApplication",
         "applicationSubCategory": "Resume Builder",
         "operatingSystem": "Web",
         "browserRequirements": "Requires JavaScript. Works in modern browsers (Chrome, Firefox, Safari, Edge).",
         "description": "ResumeCraftor is an easy-to-use online resume and CV builder that helps users create professional, ATS-optimized resumes in minutes.",
-        "inLanguage": "en",
+        "inLanguage": locale,
         "isAccessibleForFree": true,
         "offers": {
             "@type": "Offer",
@@ -25,18 +28,16 @@ export default function WebApplicationSchema() {
             "Section-by-section editor (experience, education, skills, etc.)",
             "Export and download options"
         ],
-        "screenshot": "https://resumecraftor.com/og/og-image.png",
-        "image": "https://resumecraftor.com/og/og-image.png",
-        "softwareVersion": "1.0",
+        "image": `${BASE_URL}/og/og-image.png`,
         "creator": {
             "@type": "Organization",
             "name": "ResumeCraftor",
-            "url": "https://resumecraftor.com/"
+            "url": `${BASE_URL}/`
         },
         "publisher": {
             "@type": "Organization",
             "name": "ResumeCraftor",
-            "url": "https://resumecraftor.com/"
+            "url": `${BASE_URL}/`
         },
         "potentialAction": [
             {
@@ -44,7 +45,7 @@ export default function WebApplicationSchema() {
                 "name": "Create My Resume",
                 "target": {
                     "@type": "EntryPoint",
-                    "urlTemplate": "https://resumecraftor.com/resume-builder",
+                    "urlTemplate": appUrl,
                     "actionPlatform": [
                         "http://schema.org/DesktopWebPlatform",
                         "http://schema.org/MobileWebPlatform"

@@ -220,9 +220,10 @@ const BLOG_TRANSLATIONS = {
 } as Record<string, Record<string, BlogTranslation>>;
 
 export function getLocalizedBlogPosts(locale: string): BlogPostMeta[] {
+    const newestFirst = [...blogPosts].sort((a, b) => b.date.localeCompare(a.date));
     const tr = BLOG_TRANSLATIONS[locale];
-    if (!tr) return blogPosts;
-    return blogPosts.map((p) => ({ ...p, ...(tr[p.slug] ?? {}) }));
+    if (!tr) return newestFirst;
+    return newestFirst.map((post) => ({ ...post, ...tr[post.slug] }));
 }
 
 export function getLocalizedBlogPost(slug: string, locale: string): BlogPostMeta | undefined {

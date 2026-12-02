@@ -34,7 +34,8 @@ const ARTICLE_TRANSLATIONS = {
 // Returns the translated article for a locale, or undefined for English /
 // missing translations (caller falls back to the original JSX content).
 export function getLocalizedArticle(slug: string, locale: string): LocalizedArticle | undefined {
-    return ARTICLE_TRANSLATIONS[locale]?.[slug];
+    const articles = ARTICLE_TRANSLATIONS[locale];
+    return articles && Object.hasOwn(articles, slug) ? articles[slug] : undefined;
 }
 
 // Rewrites root-relative internal links in translated article HTML so they keep

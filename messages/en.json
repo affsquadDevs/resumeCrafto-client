@@ -80,10 +80,6 @@
     "disclaimer": "For general questions, technical support, or account-related inquiries, please contact us using the email above. By contacting us, you agree that your information will be used solely to respond to your inquiry, in accordance with our <privacyLink>Privacy Policy</privacyLink>."
   },
   "CoverLetterBuilderPage": {
-    "heroBadge": "Free Cover Letter Builder",
-    "heroTitle": "Free Cover Letter Builder",
-    "heroDescription": "Pair the right resume with a cover letter that actually gets read. Our free cover letter builder walks you through a proven structure, helps you tailor every paragraph to the job description, and keeps the formatting clean so it sails through applicant tracking systems. Write a confident, professional letter in minutes, not hours.",
-    "heroCta": "Start building",
     "whyTitle": "Why your cover letter matters",
     "whyParagraph1": "Your resume lists what you have done; your cover letter explains why it matters for this specific role. It is the one place where you can connect the dots between your experience and the problems a company is trying to solve, in your own voice. A strong letter turns a stack of bullet points into a story a hiring manager can picture.",
     "whyParagraph2": "Many candidates skip the cover letter or paste in a generic template, which means a thoughtful, tailored letter instantly stands out. When two applicants have similar resumes, the one who clearly understands the role and articulates their fit is far more likely to land the interview.",
@@ -118,12 +114,7 @@
     "tipMatchText": "Use the same name, contact details, and visual style across both documents. Browse our <link>resume templates</link> to keep your application consistent and polished.",
     "tipShortLabel": "Keep it short and proofread it twice.",
     "tipShortText": "Stay on one page, cut filler, and read your letter aloud to catch awkward phrasing. A single typo can undo an otherwise excellent application, so review carefully before you send.",
-    "tipExamplesLabel": "Learn from real examples.",
-    "tipExamplesText": "Our <link>career blog</link> breaks down sample letters, ATS strategies, and resume tips you can apply right away.",
-    "tipsCta": "Build your cover letter",
     "faqTitle": "Frequently Asked Questions",
-    "faq1Question": "Is the cover letter builder really free?",
-    "faq1Answer": "Yes. You can structure, write, and refine your cover letter at no cost. Start from the resume builder, follow the guided sections, and export your document when it is ready to send.",
     "faq2Question": "How long should a cover letter be?",
     "faq2Answer": "Keep it to a single page, typically three to four short paragraphs and around 250 to 400 words. Hiring managers skim, so a focused letter that highlights two or three relevant achievements outperforms a long, generic one.",
     "faq3Question": "Do I need a different cover letter for every job?",
@@ -131,10 +122,7 @@
     "faq4Question": "Will my cover letter pass an ATS?",
     "faq4Answer": "It will if you keep the formatting clean. Use standard headings, avoid tables, images, and text boxes, save as a PDF unless told otherwise, and mirror a few exact phrases from the job posting so the system recognizes you as a relevant match.",
     "faq5Question": "What should I do if I have no direct experience?",
-    "faq5Answer": "Lead with transferable skills and measurable results from school, internships, volunteering, or side projects. Show how those experiences map to the responsibilities in the posting, and express clear enthusiasm for learning the role.",
-    "ctaTitle": "Ready to Write a Cover Letter That Gets Interviews?",
-    "ctaDescription": "Build a tailored, ATS-friendly cover letter and matching resume in minutes with ResumeCraftor.",
-    "ctaButton": "Start Building Now"
+    "faq5Answer": "Lead with transferable skills and measurable results from school, internships, volunteering, or side projects. Show how those experiences map to the responsibilities in the posting, and express clear enthusiasm for learning the role."
   },
   "CraftorNavbar": {
     "linkHome": "Home",
@@ -453,8 +441,8 @@
     "templatesDescription": "Browse free, professionally designed, ATS-friendly resume templates for every role and experience level. Customize your favorite in minutes — no signup required.",
     "resumeExamplesTitle": "Resume Examples by Job & Role — Free Samples",
     "resumeExamplesDescription": "Browse free, ATS-friendly resume examples by job and role, with tailored tips, keywords, and templates for software engineers, designers, accountants, and more.",
-    "coverLetterTitle": "Free Cover Letter Builder — Win Interviews",
-    "coverLetterDescription": "Write a job-winning cover letter in minutes with our free builder. Follow a proven structure, tailor it to any job, and keep it ATS-friendly so recruiters notice you."
+    "coverLetterTitle": "How to Write a Cover Letter",
+    "coverLetterDescription": "Learn how to write a cover letter in four steps. See what to include, how to tailor it to the job, and how to format it."
   },
   "MobileDrawer": {
     "titleDesign": "Design & Templates",
