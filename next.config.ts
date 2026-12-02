@@ -1,11 +1,15 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { isAdSenseProductionBuild } from "./src/lib/adsense.mjs";
 
 const withNextIntl = createNextIntlPlugin();
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  env: {
+    RESUMECRAFTOR_ADSENSE_ENABLED: String(isAdSenseProductionBuild(process.env)),
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 2592000,
