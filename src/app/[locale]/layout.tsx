@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
+import { adSenseBootstrap } from "@/lib/adsense.mjs";
 import { BASE_URL } from "@/lib/seo";
 import "../globals.css";
 
@@ -71,12 +72,12 @@ export default async function RootLayout({
         {/* Google Tag Manager */}
         <Script id="gtm-init" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5TQ4B5WN');` }} />
         {/* End Google Tag Manager */}
-        {/* AdSense needs an executable tag in the initial HTML head. */}
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2980943706375055"
-          crossOrigin="anonymous"
-        />
+        {process.env.RESUMECRAFTOR_ADSENSE_ENABLED === "true" && (
+          <script
+            id="resumecraftor-adsense"
+            dangerouslySetInnerHTML={{ __html: adSenseBootstrap }}
+          />
+        )}
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
