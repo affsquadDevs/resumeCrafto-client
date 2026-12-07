@@ -28,7 +28,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const staticRoutes = staticPaths.flatMap((path) => entriesFor(path));
 
     const blogRoutes = blogPosts.flatMap((post) =>
-        entriesFor(`/blog/${post.slug}`, post.date)
+        post.englishOnly
+            ? [{ url: localizedUrl(`/blog/${post.slug}`, routing.defaultLocale), lastModified: post.date }]
+            : entriesFor(`/blog/${post.slug}`, post.date)
     );
 
     const totalBlogPages = Math.max(1, Math.ceil(blogPosts.length / POSTS_PER_PAGE));
