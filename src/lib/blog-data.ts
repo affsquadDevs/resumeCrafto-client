@@ -19,9 +19,22 @@ export interface BlogPostMeta {
     category: string;
     slug: string;
     image: string;
+    englishOnly?: boolean;
 }
 
 export const blogPosts: BlogPostMeta[] = [
+    {
+        id: "18",
+        title: "How to Test if an ATS Can Read Your Resume",
+        excerpt: "Test your resume PDF in plain text, compare a real before-and-after extraction, and check the fields an application fills in.",
+        author: "ResumeCraftor Editorial Team",
+        date: "2026-12-07",
+        readTime: "4 min read",
+        category: "Resume Formatting",
+        slug: "test-ats-resume-parsing",
+        image: "/assets/photo/ATS%20resume%20formatting%20guide.png",
+        englishOnly: true,
+    },
     {
         id: "16",
         title: "Resume Formats Explained: Chronological vs. Functional vs. Combination",
@@ -220,7 +233,9 @@ const BLOG_TRANSLATIONS = {
 } as Record<string, Record<string, BlogTranslation>>;
 
 export function getLocalizedBlogPosts(locale: string): BlogPostMeta[] {
-    const newestFirst = [...blogPosts].sort((a, b) => b.date.localeCompare(a.date));
+    const newestFirst = blogPosts
+        .filter((post) => !post.englishOnly || locale === "en")
+        .sort((a, b) => b.date.localeCompare(a.date));
     const tr = BLOG_TRANSLATIONS[locale];
     if (!tr) return newestFirst;
     return newestFirst.map((post) => ({ ...post, ...tr[post.slug] }));
@@ -228,7 +243,7 @@ export function getLocalizedBlogPosts(locale: string): BlogPostMeta[] {
 
 export function getLocalizedBlogPost(slug: string, locale: string): BlogPostMeta | undefined {
     const base = blogPosts.find((p) => p.slug === slug);
-    if (!base) return undefined;
+    if (!base || (base.englishOnly && locale !== "en")) return undefined;
     const t = BLOG_TRANSLATIONS[locale]?.[slug];
     return t ? { ...base, ...t } : base;
 }

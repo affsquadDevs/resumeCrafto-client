@@ -8,7 +8,7 @@ import React from "react";
 import { Metadata } from "next";
 import { getLocalizedAuthorByName } from "@/lib/authors";
 import { getLocalizedArticle, localizeArticleHtml } from "@/lib/content/articles";
-import { blogPosts, getLocalizedBlogPost } from "@/lib/blog-data";
+import { getLocalizedBlogPost, getLocalizedBlogPosts } from "@/lib/blog-data";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BASE_URL, buildBreadcrumbSchema, buildPageMetadata, localizedUrl } from "@/lib/seo";
 
@@ -827,7 +827,7 @@ const postsContent: Record<string, BlogPost> = {
                 <p>A few warning signs suggest your resume may create parsing problems.</p>
                 <p>If your resume uses multiple text columns for critical information, includes icons instead of section labels, puts contact details in unusual places, or relies heavily on design elements to communicate hierarchy, the ATS may struggle to interpret parts of it. The same risk applies when headings are overly creative, files are exported poorly, or text is embedded inside graphics.</p>
                 <p>Another sign is inconsistency. If one role lists dates on the left and another lists them on the right, or if some jobs use bullets while others use paragraphs, the document may feel harder to process.</p>
-                <p>A good test is to copy your resume into a plain text editor. If the information becomes disorganized or difficult to follow, the original structure may be too fragile.</p>
+                <p>A good test is to copy your resume into a plain text editor. If the information becomes disorganized or difficult to follow, the original structure may be too fragile. Use this <a href="/blog/test-ats-resume-parsing" className="text-purple-600 hover:underline">resume parsing test</a> to see what an image-only PDF returns and check which details survived the export.</p>
 
                 <h2 className="text-2xl font-bold mt-8 mb-4">How to Make Your Existing Resume More ATS-Friendly</h2>
                 <p>Improving an existing resume usually does not require a full rewrite. In many cases, the biggest gains come from simplifying structure.</p>
@@ -1917,10 +1917,9 @@ const postsContent: Record<string, BlogPost> = {
     },
 };
 
-export async function generateStaticParams() {
-    // Cover both legacy articles (postsContent) and new data-driven articles
-    // (blog-data only). blogPosts is the superset of every published slug.
-    const slugs = new Set([...blogPosts.map((p) => p.slug), ...Object.keys(postsContent)]);
+export async function generateStaticParams({ params: { locale } }: { params: { locale: string } }) {
+    // Include legacy JSX articles and data-driven articles available in this locale.
+    const slugs = new Set([...getLocalizedBlogPosts(locale).map((post) => post.slug), ...Object.keys(postsContent)]);
     return [...slugs].map((slug) => ({ slug }));
 }
 
@@ -1935,7 +1934,7 @@ export async function generateMetadata({
     const enArticle = getLocalizedArticle(slug, "en");
     const meta = getLocalizedBlogPost(slug, locale);
 
-    if (!post && !enArticle) return { title: "Article Not Found" };
+    if (!post && !(enArticle && meta)) return { title: "Article Not Found" };
 
     const metaTitle = article?.title ?? meta?.title ?? post?.title ?? enArticle?.title ?? "";
     const metaDescription = article?.description ?? post?.description ?? enArticle?.description ?? meta?.excerpt ?? "";
@@ -1949,6 +1948,7 @@ export async function generateMetadata({
 
     return {
         ...metadata,
+        ...(meta?.englishOnly && { alternates: { canonical: localizedUrl(`/blog/${slug}`, locale) } }),
         openGraph: {
             ...metadata.openGraph,
             type: "article",
@@ -1972,7 +1972,7 @@ export default async function BlogPostPage({
     const enArticle = getLocalizedArticle(slug, "en");
     const meta = getLocalizedBlogPost(slug, locale);
 
-    if (!post && !enArticle) notFound();
+    if (!post && !(enArticle && meta)) notFound();
 
     const title = article?.title ?? meta?.title ?? post?.title ?? enArticle?.title ?? "";
     const category = article?.category ?? meta?.category ?? post?.category ?? "";
@@ -2009,6 +2009,7 @@ export default async function BlogPostPage({
     const authorUrl = author ? localizedUrl(`/author/${author.slug}`, locale) : `${BASE_URL}/`;
 
     const parentSlugs: Record<string, string> = {
+        "test-ats-resume-parsing": "ats-resume-formatting-tips",
         "what-is-an-ats-resume": "ats-optimization-getting-past-the-robots",
         "ats-resume-formatting-tips": "ats-optimization-getting-past-the-robots",
         "resume-keywords-for-ats": "ats-optimization-getting-past-the-robots",
