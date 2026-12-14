@@ -24,6 +24,18 @@ export interface BlogPostMeta {
 
 export const blogPosts: BlogPostMeta[] = [
     {
+        id: "19",
+        title: "ATS-Readable Resume Headings for Career Changers",
+        excerpt: "Choose Project Experience, Research Experience, or Work Experience, see a before-and-after career change example, and check your exported headings.",
+        author: "ResumeCraftor Editorial Team",
+        date: "2026-12-14",
+        readTime: "4 min read",
+        category: "Resume Formatting",
+        slug: "ats-resume-headings-career-change",
+        image: "/assets/photo/ATS%20resume%20formatting%20guide.png",
+        englishOnly: true,
+    },
+    {
         id: "18",
         title: "How to Test if an ATS Can Read Your Resume",
         excerpt: "Test your resume PDF in plain text, compare a real before-and-after extraction, and check the fields an application fills in.",
