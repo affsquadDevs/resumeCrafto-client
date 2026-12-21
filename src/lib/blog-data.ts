@@ -24,6 +24,18 @@ export interface BlogPostMeta {
 
 export const blogPosts: BlogPostMeta[] = [
     {
+        id: "20",
+        title: "How to Write Resume Bullets for a Group Class Project",
+        excerpt: "Writing a resume with no work experience? See two annotated before-and-after examples that show your part in a class project without inventing results.",
+        author: "ResumeCraftor Editorial Team",
+        date: "2026-12-21",
+        readTime: "4 min read",
+        category: "Career Tips",
+        slug: "group-class-project-resume-bullets",
+        image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173",
+        englishOnly: true,
+    },
+    {
         id: "19",
         title: "ATS-Readable Resume Headings for Career Changers",
         excerpt: "Choose Project Experience, Research Experience, or Work Experience, see a before-and-after career change example, and check your exported headings.",
